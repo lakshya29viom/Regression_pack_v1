@@ -1,0 +1,2902 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Nimble Test Automation Report</title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css">
+.logo-content {
+text-align: center;
+padding: 20px;
+}
+.logo {
+max-width: 200px;
+}
+/* PNGs are pre-scaled in Nimble to the global screenshot-size setting; show intrinsic width */
+.test-wrapper .test-content .test-content-detail .detail-body img {
+width: auto !important;
+max-width: none !important;
+height: auto !important;
+box-sizing: border-box;
+}
+.test-wrapper .test-content .test-content-detail .detail-body {
+overflow-x: auto;
+}
+/* Left panel: show list only, hide step details so details stay on the right */
+.nav .test-contents,
+.nav-wrapper .test-contents,
+.col-md-3 .test-contents,
+.col-sm-3 .test-contents,
+[class*="sidebar"] .test-contents {
+display: none !important;
+}
+.nav .collapse:not(.show) .collapsible-body,
+.col-md-3 .test-contents.d-none,
+.col-sm-3 .test-contents.d-none {
+display: none !important;
+}
+/* and continue: soft assertion failures (Extent Status.WARNING) */
+.badge.warning,
+.badge.log-warning,
+span.badge.warning,
+.log-status-warning,
+.status-warning {
+background-color: #ffecb3 !important;
+color: #664d03 !important;
+border-color: #ffc107 !important;
+}
+.test-content-detail .detail-body table tr:has(.badge.warning),
+.test-content-detail .detail-body table tr:has(.badge.log-warning),
+.test-content-detail .detail-body table tr:has(.log-status-warning) {
+background-color: #fff8e1 !important;
+}
+.test-content-detail .detail-body table tr:has(.badge.warning) td,
+.test-content-detail .detail-body table tr:has(.badge.log-warning) td,
+.test-content-detail .detail-body table tr:has(.log-status-warning) td {
+background-color: #fff8e1 !important;
+}
+/* Scenario rollup: pass-with-warnings summary on the scenario node */
+.test-wrapper .test-content .test-detail .detail-head .badge.warning,
+.test-wrapper .test-content .test-detail .detail-head .badge.log-warning {
+background-color: #ffe082 !important;
+color: #5d4037 !important;
+}
+</style></head><body class="spa bdd-report standard">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Nimble Test Execution Report</span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Nov 23, 2026 06:15:02 AM</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('exception-view')">
+<a id="nav-exception" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bug"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('category-view')">
+<a id="nav-category" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-tag"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
+<ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" href="#">@src_api_invoke</a><a class="dropdown-item" href="#">@src_api</a><a class="dropdown-item" href="#">@src_assertion</a><a class="dropdown-item" href="#">@all_web</a><a class="dropdown-item" href="#">@invoke_3</a><a class="dropdown-item" href="#">@app_handeling_1</a><a class="dropdown-item" href="#">@invoke_2</a><a class="dropdown-item" href="#">@api_2</a><a class="dropdown-item" href="#">@assertions</a><a class="dropdown-item" href="#">@regression_9</a><a class="dropdown-item" href="#">@src_app_handling</a><a class="dropdown-item" href="#">@api_1</a><a class="dropdown-item" href="#">@api</a><a class="dropdown-item" href="#">@invoke</a><a class="dropdown-item" href="#">@invoke_1</a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="fail" test-id="1"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">web_commands_all</p>
+            <p class="text-sm">
+              <span>6:15:16 AM</span> / <span>00:00:48:215</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">web_commands_all</h5>
+<span class='badge badge-success'>11.23.2026 6:15:16 AM</span>
+<span class='badge badge-danger'>11.23.2026 6:16:04 AM</span>
+<span class='badge badge-default'>00:00:48:215</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-10 m-l-5"></div>
+</div>
+</div>
+<div class="accordion mt-4">
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="2"><span class="badge log pass-bg mr-2">Pass</span>api steps that passed</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/users/1" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "userResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {userResponse} has "200" as status code</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {userResponse} has "200" as status code and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {userResponse} contains "emilys" at "$.username"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {userResponse} contains "Emily" at "$.firstName"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/users/1" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "userResponse2"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.extractValueFromApiResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And extract value from API response {userResponse2} at "$.firstName" and save it as "firstName"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "firstName"</span>
+      <div>Variable: firstName
+
+Emily
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {firstName} is equals to "Emily"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.extractValueFromApiResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And extract value from API response {userResponse2} at "$.id" and save it as "userId"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "userId"</span>
+      <div>Variable: userId
+
+1
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {userId} is equals to "1"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/users/1" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "userResponse3"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.extractValueFromApiResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And extract value from API response {userResponse3} at "$.id" and save it as "userId3"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "userId3"</span>
+      <div>Variable: userId3
+
+1
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/users/{userId3}" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "userByIdResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {userByIdResponse} has "200" as status code</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {userByIdResponse} contains "emilys" at "$.username"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a post request to "https://dummyjson.com/auth/login" with headers</span>
+      <div><table class='markup-table table '><tr><td>Content-Type</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.withTheBelowJSONRequest(io.cucumber.docstring.DocString)">
+                <span>And with the below JSON request</span>
+      <div><div class='row'>
+ <div class='col-md-12'>
+  <textarea readonly class='code-block'>{"username": "emilys", "password": "emilyspass", "expiresInMins": 30}</textarea>
+ </div>
+</div>
+
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "loginResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {loginResponse} has "200" as status code</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {loginResponse} contains "emilys" at "$.username"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/users/1" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "userResponse5"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.extractValueFromApiResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And extract value from API response {userResponse5} at "$.username" and save it as "loginUser"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "loginUser"</span>
+      <div>Variable: loginUser
+
+emilys
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a post request to "https://dummyjson.com/auth/login" with headers</span>
+      <div><table class='markup-table table '><tr><td>Content-Type</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.withTheBelowJSONRequest(io.cucumber.docstring.DocString)">
+                <span>And with the below JSON request</span>
+      <div><div class='row'>
+ <div class='col-md-12'>
+  <textarea readonly class='code-block'>{"username": "{loginUser}", "password": "emilyspass", "expiresInMins": 30}</textarea>
+ </div>
+</div>
+
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "loginResponse5"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {loginResponse5} has "200" as status code</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {loginResponse5} contains "emilys" at "$.username"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a post request to "https://dummyjson.com/auth/login" with headers</span>
+      <div><table class='markup-table table '><tr><td>Content-Type</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.withTheBelowJSONRequest(io.cucumber.docstring.DocString)">
+                <span>And with the below JSON request</span>
+      <div><div class='row'>
+ <div class='col-md-12'>
+  <textarea readonly class='code-block'>{"username": "emilys", "password": "emilyspass", "expiresInMins": 30}</textarea>
+ </div>
+</div>
+
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "loginResponse6"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.extractValueFromApiResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And extract value from API response {loginResponse6} at "$.accessToken" and save it as "authToken"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "authToken"</span>
+      <div>Variable: authToken
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJlbWlseXMiLCJlbWFpbCI6ImVtaWx5LmpvaG5zb25AeC5kdW1teWpzb24uY29tIiwiZmlyc3ROYW1lIjoiRW1pbHkiLCJsYXN0TmFtZSI6IkpvaG5zb24iLCJnZW5kZXIiOiJmZW1hbGUiLCJpbWFnZSI6Imh0dHBzOi8vZHVtbXlqc29uLmNvbS9pY29uL2VtaWx5cy8xMjgiLCJpYXQiOjE3OTU0NDMzMTgsImV4cCI6MTc5NTQ0NTExOH0._2rn3bO7t1Tz7VQ7sa8y4xjvJJik-o6y0i9MZxE1ebI
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/auth/me" with headers</span>
+      <div><table class='markup-table table '><tr><td>Authorization</td><td>Bearer {authToken}</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "meResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {meResponse} has "200" as status code</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {meResponse} contains "emilys" at "$.username"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a post request to "https://dummyjson.com/products/add" with headers</span>
+      <div><table class='markup-table table '><tr><td>Content-Type</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.withTheBelowJSONRequest(io.cucumber.docstring.DocString)">
+                <span>And with the below JSON request</span>
+      <div><div class='row'>
+ <div class='col-md-12'>
+  <textarea readonly class='code-block'>{"title": "BMW Pencil"}</textarea>
+ </div>
+</div>
+
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "postResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {postResponse} has "201" as status code and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {postResponse} contains "BMW Pencil" at "$.title"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a put request to "https://dummyjson.com/products/1" with headers</span>
+      <div><table class='markup-table table '><tr><td>Content-Type</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.withTheBelowJSONRequest(io.cucumber.docstring.DocString)">
+                <span>And with the below JSON request</span>
+      <div><div class='row'>
+ <div class='col-md-12'>
+  <textarea readonly class='code-block'>{"title": "iPhone Galaxy +1"}</textarea>
+ </div>
+</div>
+
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "putResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {putResponse} has "200" as status code and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {putResponse} contains "iPhone Galaxy +1" at "$.title"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a patch request to "https://dummyjson.com/products/1" with headers</span>
+      <div><table class='markup-table table '><tr><td>Content-Type</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.withTheBelowJSONRequest(io.cucumber.docstring.DocString)">
+                <span>And with the below JSON request</span>
+      <div><div class='row'>
+ <div class='col-md-12'>
+  <textarea readonly class='code-block'>{"title": "Patched title"}</textarea>
+ </div>
+</div>
+
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "patchResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {patchResponse} has "200" as status code and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {patchResponse} contains "Patched title" at "$.title"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a delete request to "https://dummyjson.com/products/1" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "deleteResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {deleteResponse} has "200" as status code and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {deleteResponse} contains "true" at "$.isDeleted"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/products/0" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "missingResponse"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {missingResponse} has "404" as status code</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="140"><span class="badge log warning-bg mr-2">Warning</span>check that API response contains a substring on a 404 response</div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/products/0" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "missingResponse1"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "missingResponse1"</span>
+      <div>Variable: missingResponse1
+
+Status: 404
+Body:
+{
+    "message": "Product with id '0' not found"
+}
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {missingResponse1} has "404" as status code</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {missingResponse1} contains "Product with id '0' not found" at "$.message"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step warning-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {missingResponse1} contains "not found" at "$.message"</span>
+      <div>
+      </div>
+      <div>SOFT ASSERTION (and continue): Expected value: not found, but found: Product with id '0' not found at $.message expected [true] but found [false]
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {missingResponse1} has "404" as status code</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="158"><span class="badge log warning-bg mr-2">Warning</span>check that API response contains a substring or a wrong value on a 200 response</div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.sendAPIRequest(java.lang.String,java.lang.String,java.util.Map<java.lang.String, java.lang.String>)">
+                <span>And compose a get request to "https://dummyjson.com/users/1" with headers</span>
+      <div><table class='markup-table table '><tr><td>Accept</td><td>application/json</td></tr></table>
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.ApiSteps.saveTheResponse(java.lang.String)">
+                <span>And execute and save the response as "userResponseControl"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {userResponseControl} has "200" as status code</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {userResponseControl} contains "emilys" at "$.username"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step warning-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {userResponseControl} contains "emil" at "$.username"</span>
+      <div>
+      </div>
+      <div>SOFT ASSERTION (and continue): Expected value: emil, but found: emilys at $.username expected [true] but found [false]
+      </div>
+              </div>
+              <div class="step warning-bg" title="com.nimble.stepDefinitions.AssertSteps.validateJsonAttribute1(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that API response {userResponseControl} contains "wrongname" at "$.username"</span>
+      <div>
+      </div>
+      <div>SOFT ASSERTION (and continue): Expected value: wrongname, but found: emilys at $.username expected [true] but found [false]
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkStatusCodeInHttpResponse(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that response {userResponseControl} has "200" as status code</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="176"><span class="badge log fail-bg mr-2">Fail</span>invoke api "<string>" from collection "<string>"</div>
+          <div class="status-avatar float-right mr-4">
+            <i class="fa fa-paperclip"></i>
+          </div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step fail-bg" title="com.nimble.stepDefinitions.SavedApiSteps.callSavedApi(java.lang.String,java.lang.String)">
+                <span>And invoke api "LoginAPI" from collection "Auth"</span>
+      <div>
+        <textarea disabled class="code-block">java.lang.RuntimeException: Failed to call saved API: LoginAPI - jdk.internal.ref.PhantomCleanable<?> declares multiple JSON fields named next
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApiAndSaveWithOptionalStatusCheck(SavedApiSteps.java:358)
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApi(SavedApiSteps.java:47)
+	at ✽.invoke api "LoginAPI" from collection "Auth"(file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1795443265500/execution_20261123_061454/src/test/java/com/nimble/feature/all_web.feature:143)
+Caused by: java.lang.IllegalArgumentException: jdk.internal.ref.PhantomCleanable<?> declares multiple JSON fields named next
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:172)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:56)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.ObjectTypeAdapter.write(ObjectTypeAdapter.java:126)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.ObjectTypeAdapter.write(ObjectTypeAdapter.java:126)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:208)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:145)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:208)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:145)
+	at com.google.gson.Gson.toJson(Gson.java:735)
+	at com.google.gson.Gson.toJson(Gson.java:714)
+	at com.google.gson.Gson.toJson(Gson.java:669)
+	at com.google.gson.Gson.toJson(Gson.java:649)
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApiAndSaveWithOptionalStatusCheck(SavedApiSteps.java:279)
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApi(SavedApiSteps.java:47)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+	at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+	at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+	at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+	at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+	at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+	at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+	at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:86)
+	at io.cucumber.core.runner.TestStep.run(TestStep.java:57)
+	at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+	at io.cucumber.core.runner.TestCase.run(TestCase.java:95)
+	at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+	at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$3(CucumberExecutionContext.java:110)
+	at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:110)
+	at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+	at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:677)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:221)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:969)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:194)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.testng.TestRunner.privateRun(TestRunner.java:829)
+	at org.testng.TestRunner.run(TestRunner.java:602)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:437)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:431)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:391)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:330)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1256)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1176)
+	at org.testng.TestNG.runSuites(TestNG.java:1099)
+	at org.testng.TestNG.run(TestNG.java:1067)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:324)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:74)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:123)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:456)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:169)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:595)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:581)
+</textarea>
+      
+      </div>
+              </div>
+              <div class="step fail-bg" title="AFTER">
+                <span>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+      <div>invoke_api_"<string>"_from_collection_"<string>"
+          <div class="row mb-3"><div class="col-md-3">
+<img data-featherlight='../reports/screenshots/embedded1.png' src="../reports/screenshots/embedded1.png">
+    
+    </div></div>
+</div>
+      <div>
+        <textarea disabled class="code-block">java.lang.RuntimeException: Teardown step failed because scenario failed
+	at com.nimble.hooks.Hooks.tearDown(Hooks.java:383)
+</textarea>
+      
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="182"><span class="badge log fail-bg mr-2">Fail</span>invoke collection "<string>"</div>
+          <div class="status-avatar float-right mr-4">
+            <i class="fa fa-paperclip"></i>
+          </div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step fail-bg" title="com.nimble.stepDefinitions.SavedApiSteps.invokeCollection(java.lang.String)">
+                <span>And invoke collection "Auth"</span>
+      <div>
+        <textarea disabled class="code-block">java.lang.RuntimeException: Failed to invoke collection: Auth - Failed to call saved API: LoginAPI - jdk.internal.ref.PhantomCleanable<?> declares multiple JSON fields named next
+	at com.nimble.stepDefinitions.SavedApiSteps.invokeCollectionImpl(SavedApiSteps.java:198)
+	at com.nimble.stepDefinitions.SavedApiSteps.invokeCollection(SavedApiSteps.java:60)
+	at ✽.invoke collection "Auth"(file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1795443265500/execution_20261123_061454/src/test/java/com/nimble/feature/all_web.feature:148)
+Caused by: java.lang.RuntimeException: Failed to call saved API: LoginAPI - jdk.internal.ref.PhantomCleanable<?> declares multiple JSON fields named next
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApiAndSaveWithOptionalStatusCheck(SavedApiSteps.java:358)
+	at com.nimble.stepDefinitions.SavedApiSteps.invokeCollectionImpl(SavedApiSteps.java:181)
+	at com.nimble.stepDefinitions.SavedApiSteps.invokeCollection(SavedApiSteps.java:60)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+	at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+	at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+	at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+	at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+	at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+	at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+	at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:86)
+	at io.cucumber.core.runner.TestStep.run(TestStep.java:57)
+	at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+	at io.cucumber.core.runner.TestCase.run(TestCase.java:95)
+	at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+	at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$3(CucumberExecutionContext.java:110)
+	at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:110)
+	at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+	at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:677)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:221)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:969)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:194)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.testng.TestRunner.privateRun(TestRunner.java:829)
+	at org.testng.TestRunner.run(TestRunner.java:602)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:437)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:431)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:391)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:330)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1256)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1176)
+	at org.testng.TestNG.runSuites(TestNG.java:1099)
+	at org.testng.TestNG.run(TestNG.java:1067)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:324)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:74)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:123)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:456)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:169)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:595)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:581)
+Caused by: java.lang.IllegalArgumentException: jdk.internal.ref.PhantomCleanable<?> declares multiple JSON fields named next
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:172)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:56)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.ObjectTypeAdapter.write(ObjectTypeAdapter.java:126)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.ObjectTypeAdapter.write(ObjectTypeAdapter.java:126)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:208)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:145)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:208)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:145)
+	at com.google.gson.Gson.toJson(Gson.java:735)
+	at com.google.gson.Gson.toJson(Gson.java:714)
+	at com.google.gson.Gson.toJson(Gson.java:669)
+	at com.google.gson.Gson.toJson(Gson.java:649)
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApiAndSaveWithOptionalStatusCheck(SavedApiSteps.java:279)
+	... 56 more
+</textarea>
+      
+      </div>
+              </div>
+              <div class="step fail-bg" title="AFTER">
+                <span>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+      <div>invoke_collection_"<string>"
+          <div class="row mb-3"><div class="col-md-3">
+<img data-featherlight='../reports/screenshots/embedded2.png' src="../reports/screenshots/embedded2.png">
+    
+    </div></div>
+</div>
+      <div>
+        <textarea disabled class="code-block">java.lang.RuntimeException: Teardown step failed because scenario failed
+	at com.nimble.hooks.Hooks.tearDown(Hooks.java:383)
+</textarea>
+      
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="188"><span class="badge log fail-bg mr-2">Fail</span>the data captured by the saved api is stored under the capture rule names</div>
+          <div class="status-avatar float-right mr-4">
+            <i class="fa fa-paperclip"></i>
+          </div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step fail-bg" title="com.nimble.stepDefinitions.SavedApiSteps.callSavedApi(java.lang.String,java.lang.String)">
+                <span>And invoke api "LoginAPI" from collection "Auth"</span>
+      <div>
+        <textarea disabled class="code-block">java.lang.RuntimeException: Failed to call saved API: LoginAPI - jdk.internal.ref.PhantomCleanable<?> declares multiple JSON fields named next
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApiAndSaveWithOptionalStatusCheck(SavedApiSteps.java:358)
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApi(SavedApiSteps.java:47)
+	at ✽.invoke api "LoginAPI" from collection "Auth"(file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1795443265500/execution_20261123_061454/src/test/java/com/nimble/feature/all_web.feature:152)
+Caused by: java.lang.IllegalArgumentException: jdk.internal.ref.PhantomCleanable<?> declares multiple JSON fields named next
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:172)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.createBoundField(ReflectiveTypeAdapterFactory.java:117)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.getBoundFields(ReflectiveTypeAdapterFactory.java:166)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory.create(ReflectiveTypeAdapterFactory.java:102)
+	at com.google.gson.Gson.getAdapter(Gson.java:489)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:56)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.ObjectTypeAdapter.write(ObjectTypeAdapter.java:126)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$1.write(ReflectiveTypeAdapterFactory.java:127)
+	at com.google.gson.internal.bind.ReflectiveTypeAdapterFactory$Adapter.write(ReflectiveTypeAdapterFactory.java:245)
+	at com.google.gson.internal.bind.ObjectTypeAdapter.write(ObjectTypeAdapter.java:126)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:208)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:145)
+	at com.google.gson.internal.bind.TypeAdapterRuntimeTypeWrapper.write(TypeAdapterRuntimeTypeWrapper.java:69)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:208)
+	at com.google.gson.internal.bind.MapTypeAdapterFactory$Adapter.write(MapTypeAdapterFactory.java:145)
+	at com.google.gson.Gson.toJson(Gson.java:735)
+	at com.google.gson.Gson.toJson(Gson.java:714)
+	at com.google.gson.Gson.toJson(Gson.java:669)
+	at com.google.gson.Gson.toJson(Gson.java:649)
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApiAndSaveWithOptionalStatusCheck(SavedApiSteps.java:279)
+	at com.nimble.stepDefinitions.SavedApiSteps.callSavedApi(SavedApiSteps.java:47)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at io.cucumber.java.Invoker.doInvoke(Invoker.java:66)
+	at io.cucumber.java.Invoker.invoke(Invoker.java:24)
+	at io.cucumber.java.AbstractGlueDefinition.invokeMethod(AbstractGlueDefinition.java:47)
+	at io.cucumber.java.JavaStepDefinition.execute(JavaStepDefinition.java:29)
+	at io.cucumber.core.runner.CoreStepDefinition.execute(CoreStepDefinition.java:66)
+	at io.cucumber.core.runner.PickleStepDefinitionMatch.runStep(PickleStepDefinitionMatch.java:63)
+	at io.cucumber.core.runner.ExecutionMode$1.execute(ExecutionMode.java:10)
+	at io.cucumber.core.runner.TestStep.executeStep(TestStep.java:86)
+	at io.cucumber.core.runner.TestStep.run(TestStep.java:57)
+	at io.cucumber.core.runner.PickleStepTestStep.run(PickleStepTestStep.java:51)
+	at io.cucumber.core.runner.TestCase.run(TestCase.java:95)
+	at io.cucumber.core.runner.Runner.runPickle(Runner.java:75)
+	at io.cucumber.testng.TestNGCucumberRunner.lambda$runScenario$1(TestNGCucumberRunner.java:132)
+	at io.cucumber.core.runtime.CucumberExecutionContext.lambda$runTestCase$3(CucumberExecutionContext.java:110)
+	at io.cucumber.core.runtime.RethrowingThrowableCollector.executeAndThrow(RethrowingThrowableCollector.java:23)
+	at io.cucumber.core.runtime.CucumberExecutionContext.runTestCase(CucumberExecutionContext.java:110)
+	at io.cucumber.testng.TestNGCucumberRunner.runScenario(TestNGCucumberRunner.java:129)
+	at io.cucumber.testng.AbstractTestNGCucumberTests.runScenario(AbstractTestNGCucumberTests.java:35)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+	at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:139)
+	at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:677)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:221)
+	at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:50)
+	at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:969)
+	at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:194)
+	at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:148)
+	at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:128)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+	at org.testng.TestRunner.privateRun(TestRunner.java:829)
+	at org.testng.TestRunner.run(TestRunner.java:602)
+	at org.testng.SuiteRunner.runTest(SuiteRunner.java:437)
+	at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:431)
+	at org.testng.SuiteRunner.privateRun(SuiteRunner.java:391)
+	at org.testng.SuiteRunner.run(SuiteRunner.java:330)
+	at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+	at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+	at org.testng.TestNG.runSuitesSequentially(TestNG.java:1256)
+	at org.testng.TestNG.runSuitesLocally(TestNG.java:1176)
+	at org.testng.TestNG.runSuites(TestNG.java:1099)
+	at org.testng.TestNG.run(TestNG.java:1067)
+	at org.apache.maven.surefire.testng.TestNGExecutor.run(TestNGExecutor.java:324)
+	at org.apache.maven.surefire.testng.TestNGXmlTestSuite.execute(TestNGXmlTestSuite.java:74)
+	at org.apache.maven.surefire.testng.TestNGProvider.invoke(TestNGProvider.java:123)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:456)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:169)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:595)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:581)
+</textarea>
+      
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "statusCode"</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {statusCode} is equals to "200"</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "accessToken"</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step fail-bg" title="AFTER">
+                <span>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+      <div>the_data_captured_by_the_saved_api_is_stored_under_the_capture_rule_names
+          <div class="row mb-3"><div class="col-md-3">
+<img data-featherlight='../reports/screenshots/embedded3.png' src="../reports/screenshots/embedded3.png">
+    
+    </div></div>
+</div>
+      <div>
+        <textarea disabled class="code-block">java.lang.RuntimeException: Teardown step failed because scenario failed
+	at com.nimble.hooks.Hooks.tearDown(Hooks.java:383)
+</textarea>
+      
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="200"><span class="badge log pass-bg mr-2">Pass</span>relaunch the app</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Welcome to the-internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.appRelaunch()">
+                <span>And relaunch the app</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Welcome to the-internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Multiple Windows"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Opening a new window"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Welcome to the-internet"</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="224"><span class="badge log fail-bg mr-2">Fail</span>restore the app to the foreground (app already in front)</div>
+          <div class="status-avatar float-right mr-4">
+            <i class="fa fa-paperclip"></i>
+          </div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Welcome to the-internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step fail-bg" title="com.nimble.stepDefinitions.UserActionSteps.userSwitchTheAppFromBackgroundToForeground()">
+                <span>And restore the app to the foreground</span>
+      <div>
+        <textarea disabled class="code-block">java.lang.UnsupportedOperationException: restoreApp is not supported for this platform.
+	at com.nimble.interactors.AppInteractor.restoreApp(AppInteractor.java:123)
+	at com.nimble.stepDefinitions.UserActionSteps.userSwitchTheAppFromBackgroundToForeground(UserActionSteps.java:2732)
+	at ✽.restore the app to the foreground(file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1795443265500/execution_20261123_061454/src/test/java/com/nimble/feature/all_web.feature:177)
+</textarea>
+      
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Welcome to the-internet"</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Multiple Windows"</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Opening a new window"</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Welcome to the-internet"</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step fail-bg" title="AFTER">
+                <span>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+      <div>restore_the_app_to_the_foreground_(app_already_in_front)
+          <div class="row mb-3"><div class="col-md-3">
+<img data-featherlight='../reports/screenshots/embedded4.png' src="../reports/screenshots/embedded4.png">
+    
+    </div></div>
+</div>
+      <div>
+        <textarea disabled class="code-block">java.lang.RuntimeException: Teardown step failed because scenario failed
+	at com.nimble.hooks.Hooks.tearDown(Hooks.java:383)
+</textarea>
+      
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="248"><span class="badge log pass-bg mr-2">Pass</span>assertions that passed</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileIsFileOrDirectoryStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "/etc/hosts" is a file</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileIsFileOrDirectoryStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "/tmp" is a directory</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileIsFileOrDirectoryStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "/Users" is a directory and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileIsFileOrDirectoryStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "/etc/hosts" is a file and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileExistsOrNotStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" exists</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileExistsOrNotStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/Users" exists</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileExistsOrNotStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/tmp/no_such_file_12345.txt" does not exist</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileExistsOrNotStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" exists and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileExistsOrNotStep(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/tmp/no_such_file_12345.txt" does not exist and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileContainsText(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" contains "localhost"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileContainsText(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" contains "localhost" and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileSize(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" has size greater than "1"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileSize(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" has size greater than "1" bytes</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileSize(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" has size greater than "1" B</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileSize(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" has size less than "1" MB</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileSize(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" has size less than "100" KB and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileIsEmptyOrNot(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" is not empty</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileIsEmptyOrNot(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/Users" is not empty</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkFileIsEmptyOrNot(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that file "/etc/hosts" is not empty and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementColor(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Elemental Selenium" foreground color is "blue"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementColor(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Elemental Selenium" foreground color is "blue" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementColor(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Sauce Labs" foreground color is "blue" with exact phrase and save it as "isBlue" and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "isBlue"</span>
+      <div>Variable: isBlue
+
+true
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementIsLink(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Checkboxes" is a link</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementIsLink(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Welcome to the-internet" is not a link</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementIsLink(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Checkboxes" is a link with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementIsLink(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Welcome to the-internet" is not a link with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementIsLink(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Elemental Selenium" is a link and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementIsLink(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Powered by" is not a link and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkElementIsLink(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that "Sauce Labs" is a link with exact phrase and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.getTabCount(java.lang.String)">
+                <span>And get tab count and save it as "tabCount"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "tabCount"</span>
+      <div>Variable: tabCount
+
+1
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {tabCount} is equals to "1"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {tabCount} is not equals to "2"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {tabCount} is numerically less than "5"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {tabCount} is numerically greater than "0"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {tabCount} is not equals to "3" and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {tabCount} is numerically less than "5" with exact phrase and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Radio Buttons" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.grabValue(java.lang.String,java.lang.String)">
+                <span>And read value from "Radio Buttons" and save it as "pageTitle"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "pageTitle"</span>
+      <div>Variable: pageTitle
+
+Radio Buttons
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {pageTitle} contains "Radio"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {pageTitle} is equals to "Radio Buttons"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {pageTitle} is not equals to "Checkboxes"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {pageTitle} contains "Radio Buttons" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {pageTitle} is equals to "Radio Buttons" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {pageTitle} contains "Radio" and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {pageTitle} is not equals to "Checkboxes" and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {pageTitle} contains "Radio Buttons" with exact phrase and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Welcome to the-internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Radio Buttons" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Radio Buttons"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen does not contain "Basketball"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Favorite color" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen does not contain "Basketball" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Favorite sport" and continue</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="test-wrapper row view exception-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">2</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">java.lang.UnsupportedOperationException</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>java.lang.UnsupportedOperationException</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='229'>And restore the app to the foreground</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.restore the app to the foreground (app already in front).And restore the app to the foreground</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>7</span>
+</span>
+<p class="name">java.lang.RuntimeException</p>
+<p class="duration text-sm">7 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>java.lang.RuntimeException</h4>
+<span status="fail" class='badge log badge-danger'>7 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='179'>And invoke api "LoginAPI" from collection "Auth"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke api "<string>" from collection "<string>".And invoke api "LoginAPI" from collection "Auth"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:21 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='181'>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke api "<string>" from collection "<string>".com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:24 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='185'>And invoke collection "Auth"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke collection "<string>".And invoke collection "Auth"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:25 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='187'>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke collection "<string>".com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:26 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='191'>And invoke api "LoginAPI" from collection "Auth"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.the data captured by the saved api is stored under the capture rule names.And invoke api "LoginAPI" from collection "Auth"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:26 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='199'>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.the data captured by the saved api is stored under the capture rule names.com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='247'>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.restore the app to the foreground (app already in front).com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="test-wrapper row view category-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">15</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>3</span>
+</span>
+<p class="name">@src_api_invoke</p>
+<p class="duration text-sm">3 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_api_invoke</h4>
+<span status="fail" class='badge log badge-danger'>3 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='176'>invoke api "<string>" from collection "<string>"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke api "<string>" from collection "<string>"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:24 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='182'>invoke collection "<string>"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke collection "<string>"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:26 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='188'>the data captured by the saved api is stored under the capture rule names</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.the data captured by the saved api is stored under the capture rule names</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+<span class='badge log badge-warning'>2</span>
+</span>
+<p class="name">@src_api</p>
+<p class="duration text-sm">3 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_api</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+<span status="skip" class='badge log badge-warning'>2 others</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:16 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='2'>api steps that passed</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.api steps that passed</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="warning">
+<td><span class="badge log warning-bg">Warning</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='140'>check that API response contains a substring on a 404 response</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.check that API response contains a substring on a 404 response</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="warning">
+<td><span class="badge log warning-bg">Warning</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='158'>check that API response contains a substring or a wrong value on a 200 response</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.check that API response contains a substring or a wrong value on a 200 response</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_assertion</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_assertion</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:36 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='248'>assertions that passed</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.assertions that passed</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>3</span>
+<span class='badge log badge-danger'>4</span>
+<span class='badge log badge-warning'>2</span>
+</span>
+<p class="name">@all_web</p>
+<p class="duration text-sm">9 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@all_web</h4>
+<span status="pass" class='badge log pass-bg'>3 passed</span>
+<span status="fail" class='badge log badge-danger'>4 failed</span>
+<span status="skip" class='badge log badge-warning'>2 others</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:16 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='2'>api steps that passed</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.api steps that passed</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="warning">
+<td><span class="badge log warning-bg">Warning</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='140'>check that API response contains a substring on a 404 response</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.check that API response contains a substring on a 404 response</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="warning">
+<td><span class="badge log warning-bg">Warning</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='158'>check that API response contains a substring or a wrong value on a 200 response</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.check that API response contains a substring or a wrong value on a 200 response</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='176'>invoke api "<string>" from collection "<string>"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke api "<string>" from collection "<string>"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:24 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='182'>invoke collection "<string>"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke collection "<string>"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:26 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='188'>the data captured by the saved api is stored under the capture rule names</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.the data captured by the saved api is stored under the capture rule names</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:27 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='200'>relaunch the app</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.relaunch the app</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='224'>restore the app to the foreground (app already in front)</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.restore the app to the foreground (app already in front)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:36 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='248'>assertions that passed</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.assertions that passed</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@invoke_3</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@invoke_3</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:26 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='188'>the data captured by the saved api is stored under the capture rule names</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.the data captured by the saved api is stored under the capture rule names</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@app_handeling_1</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@app_handeling_1</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='224'>restore the app to the foreground (app already in front)</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.restore the app to the foreground (app already in front)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@invoke_2</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@invoke_2</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:24 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='182'>invoke collection "<string>"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke collection "<string>"</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-warning'>1</span>
+</span>
+<p class="name">@api_2</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@api_2</h4>
+<span status="skip" class='badge log badge-warning'>1 others</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="warning">
+<td><span class="badge log warning-bg">Warning</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='158'>check that API response contains a substring or a wrong value on a 200 response</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.check that API response contains a substring or a wrong value on a 200 response</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@assertions</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@assertions</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:36 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='248'>assertions that passed</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.assertions that passed</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@regression_9</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@regression_9</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:27 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='200'>relaunch the app</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.relaunch the app</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@src_app_handling</p>
+<p class="duration text-sm">2 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_app_handling</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:27 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='200'>relaunch the app</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.relaunch the app</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='224'>restore the app to the foreground (app already in front)</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.restore the app to the foreground (app already in front)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-warning'>1</span>
+</span>
+<p class="name">@api_1</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@api_1</h4>
+<span status="skip" class='badge log badge-warning'>1 others</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="warning">
+<td><span class="badge log warning-bg">Warning</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='140'>check that API response contains a substring on a 404 response</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.check that API response contains a substring on a 404 response</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@api</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@api</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>06:15:16 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='2'>api steps that passed</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.api steps that passed</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>3</span>
+</span>
+<p class="name">@invoke</p>
+<p class="duration text-sm">3 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@invoke</h4>
+<span status="fail" class='badge log badge-danger'>3 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='176'>invoke api "<string>" from collection "<string>"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke api "<string>" from collection "<string>"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:24 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='182'>invoke collection "<string>"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke collection "<string>"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:26 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='188'>the data captured by the saved api is stored under the capture rule names</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.the data captured by the saved api is stored under the capture rule names</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@invoke_1</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@invoke_1</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>06:15:20 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='176'>invoke api "<string>" from collection "<string>"</a>
+<div class="">
+<span class="badge badge-default">web_commands_all.invoke api "<string>" from collection "<string>"</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>Nov 23, 2026 06:15:02 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>Nov 23, 2026 06:16:04 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Features Passed</p>
+<h3>0</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Features Failed</p>
+<h3>1</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Features</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='0%'>
+<b>0</b> features passed
+</small>
+</div>
+<div>
+<small data-tooltip='100%'><b>1</b> features failed,
+<b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Scenarios</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='child-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='33%'><b>3</b> scenarios passed</small></div>
+<div>
+<small data-tooltip='44%'><b>4</b> scenarios failed,
+<b>0</b> skipped, <b data-tooltip='%'>2</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Steps</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='grandchild-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='87%'><b>149</b> steps passed</small></div>
+<div>
+<small data-tooltip='4%'><b>8</b> steps failed,
+<b>11</b> skipped, <b data-tooltip='%'>3</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"web_commands_all":48.215
+};
+</script>
+<div class="row">
+<div class="col-lg-6 col-md-12 category-container">
+<div class="card">
+<div class="card-header"><p>Tags</p></div>
+<div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+<thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
+<tr>
+<td>@src_api_invoke</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@src_api</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>2</td>
+<td>33.333%</td>
+</tr>
+<tr>
+<td>@src_assertion</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@all_web</td>
+<td>3</td>
+<td>4</td>
+<td>0</td>
+<td>2</td>
+<td>33.333%</td>
+</tr>
+<tr>
+<td>@invoke_3</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@app_handeling_1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@invoke_2</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@api_2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@assertions</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@regression_9</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_app_handling</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>50%</td>
+</tr>
+<tr>
+<td>@api_1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@api</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@invoke</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@invoke_1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 0,
+failParent: 1,
+warningParent: 0,
+skipParent: 0,
+childCount: 5,
+passChild: 3,
+failChild: 4,
+warningChild: 2,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 149,
+failGrandChild: 8,
+warningGrandChild: 3,
+skipGrandChild: 11,
+infoGrandChild: 0,
+eventsCount: 5,
+};
+</script>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/js/spark-script.js"></script>
+<script type="text/javascript">
+            
+                $(document).ready(function() {
+                    $('.logo-content').html('<img src="https://your-logo-url.png" class="logo" />');
+
+                    function shortName(path) {
+                        if (typeof path !== 'string') return path;
+                        var s = path.replace(/\\/g, '/');
+                        var i = s.lastIndexOf('/');
+                        return i >= 0 ? s.substring(i + 1) : s;
+                    }
+                    function getLeftPanel() {
+                        var left = document.querySelector('.nav, .nav-wrapper, .col-md-3, .col-sm-3, [class*="sidebar"], [class*="nav-"]');
+                        if (!left && document.querySelector('.row')) left = document.querySelector('.row').firstElementChild;
+                        return left;
+                    }
+
+                    function shortenLeftPanelNames() {
+                        var left = getLeftPanel();
+                        if (!left) return;
+                        left.querySelectorAll('[class*="test"], [class*="node"], [class*="feature"], .list-group-item, a, span').forEach(function(el) {
+                            if (el.children.length > 0) return;
+                            var text = (el.textContent || '').trim();
+                            if (text && (text.indexOf('/') >= 0 || text.indexOf('\\') >= 0) && text.length > 3) {
+                                el.textContent = shortName(text);
+                            }
+                        });
+                    }
+
+                    function collapseLeftPanel() {
+                        var left = getLeftPanel();
+                        if (!left) return;
+                        left.querySelectorAll('.collapse.show, .collapsible-body').forEach(function(node) {
+                            node.classList.remove('show');
+                            node.style.display = 'none';
+                        });
+                        left.querySelectorAll('.test-contents').forEach(function(node) {
+                            node.classList.add('d-none');
+                            node.style.display = 'none';
+                        });
+                        left.querySelectorAll('.toggle[aria-expanded="true"], .collapsible-header[aria-expanded="true"], .card-toggle[aria-expanded="true"]').forEach(function(node) {
+                            node.setAttribute('aria-expanded', 'false');
+                        });
+                    }
+
+                    function getRightPanel() {
+                        var right = document.querySelector('.col-md-9, .col-sm-9, [class*="col-"][class*="-9"]');
+                        if (right) return right;
+                        var row = document.querySelector('.row');
+                        if (row && row.children.length >= 2) return row.children[1];
+                        return document.querySelector('[class*="content"]') || document.body;
+                    }
+
+                    function forceExpand(root) {
+                        var scope = root || document;
+                        scope.querySelectorAll('.test-contents.d-none').forEach(function(node) {
+                            node.classList.remove('d-none');
+                        });
+                        scope.querySelectorAll('.test-contents').forEach(function(node) {
+                            node.style.display = 'block';
+                        });
+                        scope.querySelectorAll('.collapse, .collapsible-body').forEach(function(node) {
+                            if (!node.classList.contains('show')) {
+                                node.classList.add('show');
+                            }
+                            node.style.display = 'block';
+                        });
+                        scope.querySelectorAll('.toggle[aria-expanded="false"], .collapsible-header[aria-expanded="false"], .card-toggle[aria-expanded="false"]').forEach(function(node) {
+                            node.setAttribute('aria-expanded', 'true');
+                        });
+                    }
+
+                    function triggerExpand() {
+                        var rightPanel = getRightPanel();
+                        forceExpand(rightPanel);
+                        rightPanel.querySelectorAll('.et').forEach(function(btn) {
+                            if (btn && btn.click) {
+                                btn.click();
+                            }
+                        });
+                    }
+
+                    /** Ensure fail/skip/warning step rows are visible (live report often loads mid-scenario). */
+                    function revealNonPassSteps(root) {
+                        var scope = root || document;
+                        var badges = scope.querySelectorAll(
+                            '.badge.fail, .badge.log-fail, .badge.skip, .badge.log-skip, '
+                            + '.badge.warning, .badge.log-warning, .log-status-fail, .log-status-skip, .log-status-warning'
+                        );
+                        badges.forEach(function(badge) {
+                            var row = badge.closest('tr');
+                            if (row) {
+                                row.style.display = '';
+                                row.classList.remove('d-none');
+                            }
+                            var block = badge.closest('.test-contents, .test-content, .detail-body');
+                            if (block) {
+                                block.classList.remove('d-none');
+                                block.style.display = 'block';
+                            }
+                            var collapse = badge.closest('.collapse');
+                            if (collapse) {
+                                collapse.classList.add('show');
+                                collapse.style.display = 'block';
+                            }
+                        });
+                        scope.querySelectorAll('.test-contents.d-none').forEach(function(node) {
+                            if (node.querySelector('.badge.fail, .badge.log-fail, .badge.skip, .badge.log-skip, .badge.warning, .badge.log-warning')) {
+                                node.classList.remove('d-none');
+                                node.style.display = 'block';
+                            }
+                        });
+                    }
+
+                    collapseLeftPanel();
+                    triggerExpand();
+                    revealNonPassSteps(getRightPanel());
+                    shortenLeftPanelNames();
+                    /* No setInterval/MutationObserver: they re-run expand and reset scroll in the right panel */
+                });
+            
+        </script></body>
+</html>

@@ -1,0 +1,2475 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Nimble Test Automation Report</title>
+<link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link rel="shortcut icon" href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png">
+<link href="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/css/spark-style.css" rel="stylesheet" />
+<link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@7cc78ce/spark/js/jsontree.js"></script>
+<style type="text/css">
+.logo-content {
+text-align: center;
+padding: 20px;
+}
+.logo {
+max-width: 200px;
+}
+/* PNGs are pre-scaled in Nimble to the global screenshot-size setting; show intrinsic width */
+.test-wrapper .test-content .test-content-detail .detail-body img {
+width: auto !important;
+max-width: none !important;
+height: auto !important;
+box-sizing: border-box;
+}
+.test-wrapper .test-content .test-content-detail .detail-body {
+overflow-x: auto;
+}
+/* Left panel: show list only, hide step details so details stay on the right */
+.nav .test-contents,
+.nav-wrapper .test-contents,
+.col-md-3 .test-contents,
+.col-sm-3 .test-contents,
+[class*="sidebar"] .test-contents {
+display: none !important;
+}
+.nav .collapse:not(.show) .collapsible-body,
+.col-md-3 .test-contents.d-none,
+.col-sm-3 .test-contents.d-none {
+display: none !important;
+}
+/* and continue: soft assertion failures (Extent Status.WARNING) */
+.badge.warning,
+.badge.log-warning,
+span.badge.warning,
+.log-status-warning,
+.status-warning {
+background-color: #ffecb3 !important;
+color: #664d03 !important;
+border-color: #ffc107 !important;
+}
+.test-content-detail .detail-body table tr:has(.badge.warning),
+.test-content-detail .detail-body table tr:has(.badge.log-warning),
+.test-content-detail .detail-body table tr:has(.log-status-warning) {
+background-color: #fff8e1 !important;
+}
+.test-content-detail .detail-body table tr:has(.badge.warning) td,
+.test-content-detail .detail-body table tr:has(.badge.log-warning) td,
+.test-content-detail .detail-body table tr:has(.log-status-warning) td {
+background-color: #fff8e1 !important;
+}
+/* Scenario rollup: pass-with-warnings summary on the scenario node */
+.test-wrapper .test-content .test-detail .detail-head .badge.warning,
+.test-wrapper .test-content .test-detail .detail-head .badge.log-warning {
+background-color: #ffe082 !important;
+color: #5d4037 !important;
+}
+</style></head><body class="spa bdd-report standard">
+  <div class="app">
+    <div class="layout">
+<div class="header navbar">
+<div class="vheader">
+<div class="nav-logo">
+<a href="#">
+<div class="logo" style="background-image: url('https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@b00a2d0486596e73dd7326beacf352c639623a0e/commons/img/logo.png')"></div>
+</a>
+</div>
+<ul class="nav-left">
+<li class="search-box">
+<a class="search-toggle" href="#">
+<i class="search-icon fa fa-search"></i>
+<i class="search-icon-close fa fa-close"></i>
+</a>
+</li>
+<li class="search-input"><input id="search-tests" class="form-control" type="text" placeholder="Search..."></li>
+</ul>
+<ul class="nav-right">
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Nimble Test Execution Report</span></a>
+</li>
+<li class="m-r-10">
+<a href="#"><span class="badge badge-primary">Dec 1, 2026 01:22:49 AM</span></a>
+</li>
+</ul>
+</div>
+</div><div class="side-nav">
+<div class="side-nav-inner">
+<ul class="side-nav-menu">
+<li class="nav-item dropdown" onclick="toggleView('test-view')">
+<a id="nav-test" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-list"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('exception-view')">
+<a id="nav-exception" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bug"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('category-view')">
+<a id="nav-category" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-tag"></i></span>
+</a>
+</li>
+<li class="nav-item dropdown" onclick="toggleView('dashboard-view')">
+<a id="nav-dashboard" class="dropdown-toggle" href="#">
+<span class="ico"><i class="fa fa-bar-chart"></i></span>
+</a>
+</li>
+</ul>
+</div>
+</div>      <div class="vcontainer">
+        <div class="main-content">
+<div class="test-wrapper row view test-view">
+  <div class="test-list">
+    <div class="test-list-tools">
+<ul class="tools pull-left">
+<li><a href="#"><span class="font-size-14">Tests</span></a></li>
+</ul>
+<ul class="tools text-right">
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-exclamation-circle"></i></a>
+<ul id="status-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" status="fail" href="#"><span>Fail</span><span class="status danger"></span></a>
+<div class="dropdown-divider"></div>
+<a status="clear" class="dropdown-item" href="#"><span>Clear</span><span class="pull-right"><i class="fa fa-close"></i></span></a>
+</ul>
+</li>
+<li class="dropdown">
+<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-tag"></i></a>
+<ul id="tag-toggle" class="dropdown-menu dropdown-md p-v-0">
+<a class="dropdown-item" href="#">@mobile_10</a><a class="dropdown-item" href="#">@src_enter</a><a class="dropdown-item" href="#">@mobile_11</a><a class="dropdown-item" href="#">@src_navigation</a><a class="dropdown-item" href="#">@src_list_interactions</a><a class="dropdown-item" href="#">@mobile_1</a><a class="dropdown-item" href="#">@src_scroll</a><a class="dropdown-item" href="#">@src_app_handling</a><a class="dropdown-item" href="#">@mobile_6</a><a class="dropdown-item" href="#">@src_clear_text</a><a class="dropdown-item" href="#">@src_read</a><a class="dropdown-item" href="#">@mobile_13</a><a class="dropdown-item" href="#">@mobile_12</a><a class="dropdown-item" href="#">@src_click</a><a class="dropdown-item" href="#">@src_type</a><a class="dropdown-item" href="#">@src_wait</a><a class="dropdown-item" href="#">@mobile_9</a><a class="dropdown-item" href="#">@mobile_7</a><a class="dropdown-item" href="#">@mobile_2</a><a class="dropdown-item" href="#">@all_mobile</a><a class="dropdown-item" href="#">@mobile_3</a><a class="dropdown-item" href="#">@src_hide_keyboard</a>
+</ul>
+</li>
+</ul>
+</div>    <div class="test-list-wrapper scrollable">
+      <ul class="test-list-item">
+        <li class="test-item"  status="fail" test-id="1"
+          author=""
+          tag=""
+          device="">
+          <div class="test-detail">
+            <p class="name">mobile_commands_all</p>
+            <p class="text-sm">
+              <span>1:23:14 AM</span> / <span>00:04:07:940</span>
+              <span class="badge fail-bg log float-right">Fail</span>
+            </p>
+          </div>
+          <div class="test-contents d-none">
+<div class="detail-head">
+<div class="p-v-10">
+<div class="info">
+<h5 class="test-status text-fail">mobile_commands_all</h5>
+<span class='badge badge-success'>12.01.2026 1:23:14 AM</span>
+<span class='badge badge-danger'>12.01.2026 1:27:22 AM</span>
+<span class='badge badge-default'>00:04:07:940</span>
+&middot; <span class='uri-anchor badge badge-default'>#test-id=1</span>
+<span title='Skip to the next failed step' class='badge badge-danger pointer float-right ne ml-1'><i class="fa fa-fast-forward"></i></span>
+<span title='Collapse all nodes' class='badge badge-default pointer float-right ct ml-1'><i class="fa fa-compress"></i></span>
+<span title='Expand all nodes' class='badge badge-default pointer float-right et'><i class="fa fa-expand"></i></span>
+</div>
+<div class="m-t-10 m-l-5"></div>
+</div>
+</div>
+<div class="accordion mt-4">
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="2"><span class="badge log pass-bg mr-2">Pass</span>reset app "default" opens the Settings home (run this first)</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Display"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Dark theme"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="24"><span class="badge log pass-bg mr-2">Pass</span>relaunch the app and restore the app to the foreground</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.appRelaunch()">
+                <span>And relaunch the app</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.userSwitchTheAppFromBackgroundToForeground()">
+                <span>And restore the app to the foreground</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="46"><span class="badge log pass-bg mr-2">Pass</span>click</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Display"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Dark theme"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Sound & vibration" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Sound & vibration"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickVisuallyBesideVisibleText(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click on the element to the below of "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Connected devices"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickVisuallyBesideVisibleText(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click on the element to the above of "Connected devices"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Airplane mode"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="96"><span class="badge log pass-bg mr-2">Pass</span>scroll (up|down) until screen contains "<string>"</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.scrollDownTillElementText(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And scroll down until screen contains "System"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "System"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.scrollDownTillElementText(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And scroll up until screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.scrollDownTillElementText(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And scroll down until screen contains "System" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.scrollDownTillElementText(java.lang.String,java.lang.String,java.lang.String)">
+                <span>And scroll up until screen contains "Network & internet" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="126"><span class="badge log pass-bg mr-2">Pass</span>select from list "<string>" (Screen timeout on the Display page)</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Display"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Screen timeout"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.selectFromListOrComboStep(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And select "1 minute" from list "Screen timeout"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Screen timeout"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="150"><span class="badge log pass-bg mr-2">Pass</span>select index <int> from list "<string>" with exact phrase (Screen timeout on the Display page)</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Display"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Screen timeout"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.selectFromListOrComboStep(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And select "2 minutes" from list "Screen timeout" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Screen timeout"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.selectFromListByIndexStep(int,java.lang.String,java.lang.String)">
+                <span>And select index 2 from list "Screen timeout"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Screen timeout"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.selectFromListByIndexStep(int,java.lang.String,java.lang.String)">
+                <span>And select index 1 from list "Screen timeout" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Screen timeout"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="186"><span class="badge log pass-bg mr-2">Pass</span>read value and use {variable} in click</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.grabValue(java.lang.String,java.lang.String)">
+                <span>And read value from "Display" and save it as "itemText"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.printValueOfVariable(java.lang.String)">
+                <span>And print value of "itemText"</span>
+      <div>Variable: itemText
+
+Display & touch
+      </div>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkThatVariableContainsWithExactPhrase(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that variable {itemText} is equals to "Display & touch" and continue</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.showVariableInReport(java.lang.String)">
+                <span>And read variable "itemText" and print the value</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.GenerateSteps.generateRandomValueWithRegex(java.lang.String,java.lang.String)">
+                <span>And generate "Notifications" and save it as "itemName"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "{itemName}" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Notification history"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="214"><span class="badge log pass-bg mr-2">Pass</span>wait for "<string>" and go to next element</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Display"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.waitFor(java.lang.String,java.lang.String)">
+                <span>And wait for "Dark theme"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.waitFor(java.lang.String,java.lang.String)">
+                <span>And wait for "Dark theme" with exact phrase</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goToNextElement()">
+                <span>And go to next element</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goToNextElement()">
+                <span>And go to next element</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Dark theme"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="240"><span class="badge log pass-bg mr-2">Pass</span>enter, type, press and hide keyboard in the settings search (keep this last)</div>
+      </div>
+    </div>
+        <div class="collapse">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Search settings"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.enter(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And enter "dark"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "dark"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.hideKeyboard()">
+                <span>And hide keyboard</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 1 sec</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.typeText(java.lang.String)">
+                <span>And type "bright"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "darkbright"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.pressKey(java.lang.String)">
+                <span>And press s</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 1 sec</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "darkbrights"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.pressKey(java.lang.String)">
+                <span>And press ENTER</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+  <div class="card">
+    <div class="card-header" role="tab">
+      <div class="card-title">
+        <div class="node" id="288"><span class="badge log fail-bg mr-2">Fail</span>clear text from "<string>" in the settings search (keep this last)</div>
+          <div class="status-avatar float-right mr-4">
+            <i class="fa fa-paperclip"></i>
+          </div>
+      </div>
+    </div>
+        <div class="">
+          <div class="card-body">
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.PlatformSwitchSteps.resetApp(java.lang.String)">
+                <span>And reset app "default"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 3 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clickActionMerged(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And click "Search settings"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.enter(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And enter "dark"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.hideKeyboard()">
+                <span>And hide keyboard</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 1 sec</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.UserActionSteps.clearTextFromElement(java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And clear text from "dark"</span>
+      <div>
+      </div>
+              </div>
+              <div class="step pass-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>
+      </div>
+              </div>
+              <div class="step fail-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen does not contain "dark"</span>
+      <div>
+        <textarea disabled class="code-block">java.lang.AssertionError: Element with text 'dark' is displayed on screen but it should not be. expected [false] but found [true]
+	at org.testng.Assert.fail(Assert.java:110)
+	at org.testng.Assert.failNotEquals(Assert.java:1413)
+	at org.testng.Assert.assertFalse(Assert.java:78)
+	at com.nimble.stepDefinitions.AssertSteps.assertCondition(AssertSteps.java:475)
+	at com.nimble.stepDefinitions.AssertSteps.checkTextOnScreenInternal(AssertSteps.java:346)
+	at com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(AssertSteps.java:316)
+	at ✽.check that screen does not contain "dark"(file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261201_012244/src/test/java/com/nimble/feature/all_mobile.feature:191)
+</textarea>
+      
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.UserActionSteps.goBack()">
+                <span>And go back</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.WaitSteps.wait(int)">
+                <span>And wait 2 secs</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step skip-bg" title="com.nimble.stepDefinitions.AssertSteps.checkTextOnScreen(java.lang.String,java.lang.String,java.lang.String,java.lang.String,java.lang.String)">
+                <span>And check that screen contains "Network & internet"</span>
+      <div>Step skipped
+      </div>
+              </div>
+              <div class="step fail-bg" title="AFTER">
+                <span>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+      <div>clear_text_from_"<string>"_in_the_settings_search_(keep_this_last)
+          <div class="row mb-3"><div class="col-md-3">
+<img data-featherlight='../reports/screenshots/embedded1.png' src="../reports/screenshots/embedded1.png">
+    
+    </div></div>
+</div>
+      <div>
+        <textarea disabled class="code-block">java.lang.RuntimeException: Teardown step failed because scenario failed
+	at com.nimble.hooks.Hooks.tearDown(Hooks.java:383)
+</textarea>
+      
+      </div>
+              </div>
+          </div>
+        </div>
+  </div>
+</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+<div class="test-content scrollable">
+<div class="test-content-tools">
+<ul><li><a class="back-to-test" href="#"><i class="fa fa-arrow-left"></i></a></li></ul>
+</div>
+<div class="test-content-detail"><div class="detail-body"></div></div>
+</div></div>
+<div class="test-wrapper row view exception-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Exception</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">2</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">java.lang.RuntimeException</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>java.lang.RuntimeException</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>01:27:21 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='319'>com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.clear text from "<string>" in the settings search (keep this last).com.nimble.hooks.Hooks.tearDown(io.cucumber.java.Scenario)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">java.lang.AssertionError</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>java.lang.AssertionError</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>01:27:18 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='311'>And check that screen does not contain "dark"</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.clear text from "<string>" in the settings search (keep this last).And check that screen does not contain "dark"</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="test-wrapper row view category-view attributes-view">
+<div class="test-list">
+<div class="test-list-tools">
+<ul class="tools pull-left"><li><a href=""><span class="font-size-14">Category</span></a></li></ul>
+<ul class="tools text-right"><li><a href="#"><span class="badge badge-primary">22</span></a></li></ul>
+</div>
+<div class="test-list-wrapper scrollable">
+<ul class="test-list-item">
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_10</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_10</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:18 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='150'>select index <int> from list "<string>" with exact phrase (Screen timeout on the Display page)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.select index <int> from list "<string>" with exact phrase (Screen timeout on the Display page)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_enter</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_enter</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='240'>enter, type, press and hide keyboard in the settings search (keep this last)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.enter, type, press and hide keyboard in the settings search (keep this last)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_11</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_11</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:38 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='186'>read value and use {variable} in click</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.read value and use {variable} in click</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_navigation</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_navigation</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:22 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='214'>wait for "<string>" and go to next element</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.wait for "<string>" and go to next element</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>2</span>
+</span>
+<p class="name">@src_list_interactions</p>
+<p class="duration text-sm">2 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_list_interactions</h4>
+<span status="pass" class='badge log pass-bg'>2 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:05 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='126'>select from list "<string>" (Screen timeout on the Display page)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.select from list "<string>" (Screen timeout on the Display page)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:18 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='150'>select index <int> from list "<string>" with exact phrase (Screen timeout on the Display page)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.select index <int> from list "<string>" with exact phrase (Screen timeout on the Display page)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_1</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_1</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:14 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='2'>reset app "default" opens the Settings home (run this first)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.reset app "default" opens the Settings home (run this first)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_scroll</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_scroll</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:24:41 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='96'>scroll (up|down) until screen contains "<string>"</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.scroll (up|down) until screen contains "<string>"</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>2</span>
+</span>
+<p class="name">@src_app_handling</p>
+<p class="duration text-sm">2 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_app_handling</h4>
+<span status="pass" class='badge log pass-bg'>2 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:14 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='2'>reset app "default" opens the Settings home (run this first)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.reset app "default" opens the Settings home (run this first)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:28 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='24'>relaunch the app and restore the app to the foreground</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.relaunch the app and restore the app to the foreground</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_6</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_6</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='240'>enter, type, press and hide keyboard in the settings search (keep this last)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.enter, type, press and hide keyboard in the settings search (keep this last)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@src_clear_text</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_clear_text</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>01:27:01 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='288'>clear text from "<string>" in the settings search (keep this last)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.clear text from "<string>" in the settings search (keep this last)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_read</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_read</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:38 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='186'>read value and use {variable} in click</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.read value and use {variable} in click</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@mobile_13</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_13</h4>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>01:27:01 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='288'>clear text from "<string>" in the settings search (keep this last)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.clear text from "<string>" in the settings search (keep this last)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_12</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_12</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:22 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='214'>wait for "<string>" and go to next element</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.wait for "<string>" and go to next element</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_click</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_click</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:51 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='46'>click</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.click</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_type</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_type</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='240'>enter, type, press and hide keyboard in the settings search (keep this last)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.enter, type, press and hide keyboard in the settings search (keep this last)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_wait</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_wait</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:22 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='214'>wait for "<string>" and go to next element</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.wait for "<string>" and go to next element</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_9</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_9</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:05 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='126'>select from list "<string>" (Screen timeout on the Display page)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.select from list "<string>" (Screen timeout on the Display page)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_7</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_7</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:24:41 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='96'>scroll (up|down) until screen contains "<string>"</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.scroll (up|down) until screen contains "<string>"</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_2</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_2</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:28 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='24'>relaunch the app and restore the app to the foreground</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.relaunch the app and restore the app to the foreground</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>9</span>
+<span class='badge log badge-danger'>1</span>
+</span>
+<p class="name">@all_mobile</p>
+<p class="duration text-sm">10 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@all_mobile</h4>
+<span status="pass" class='badge log pass-bg'>9 passed</span>
+<span status="fail" class='badge log badge-danger'>1 failed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:14 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='2'>reset app "default" opens the Settings home (run this first)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.reset app "default" opens the Settings home (run this first)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:28 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='24'>relaunch the app and restore the app to the foreground</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.relaunch the app and restore the app to the foreground</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:51 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='46'>click</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.click</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:24:41 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='96'>scroll (up|down) until screen contains "<string>"</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.scroll (up|down) until screen contains "<string>"</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:05 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='126'>select from list "<string>" (Screen timeout on the Display page)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.select from list "<string>" (Screen timeout on the Display page)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:18 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='150'>select index <int> from list "<string>" with exact phrase (Screen timeout on the Display page)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.select index <int> from list "<string>" with exact phrase (Screen timeout on the Display page)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:25:38 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='186'>read value and use {variable} in click</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.read value and use {variable} in click</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:22 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='214'>wait for "<string>" and go to next element</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.wait for "<string>" and go to next element</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='240'>enter, type, press and hide keyboard in the settings search (keep this last)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.enter, type, press and hide keyboard in the settings search (keep this last)</span>
+</div>
+</td>
+</tr>
+<tr class="tag-test-status" status="fail">
+<td><span class="badge log fail-bg">Fail</span></td>
+<td>01:27:01 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='288'>clear text from "<string>" in the settings search (keep this last)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.clear text from "<string>" in the settings search (keep this last)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@mobile_3</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@mobile_3</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:23:51 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='46'>click</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.click</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+<li class="test-item">
+<div class="test-detail">
+<span class="meta">
+<span class='badge log pass-bg'>1</span>
+</span>
+<p class="name">@src_hide_keyboard</p>
+<p class="duration text-sm">1 tests</p>
+</div>
+<div class="test-contents d-none">
+<div class="info">
+<h4>@src_hide_keyboard</h4>
+<span status="pass" class='badge log pass-bg'>1 passed</span>
+</div>
+<table class='table table-sm mt-4'>
+<thead>
+<tr>
+<th class="status-col">Status</th>
+<th class="timestamp-col">Timestamp</th>
+<th>TestName</th>
+</tr>
+</thead>
+<tbody>
+<tr class="tag-test-status" status="pass">
+<td><span class="badge log pass-bg">Pass</span></td>
+<td>01:26:35 AM</td>
+<td>
+<a href="#" class="linked" test-id='1' id='240'>enter, type, press and hide keyboard in the settings search (keep this last)</a>
+<div class="">
+<span class="badge badge-default">mobile_commands_all.enter, type, press and hide keyboard in the settings search (keep this last)</span>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</li>
+</ul>
+</div>
+</div>
+<div class="test-content scrollable">
+<div class="test-content-detail">
+<div class="detail-body"></div>
+</div>
+</div>
+</div><div class="container-fluid p-4 view dashboard-view">
+<div class="row">
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Started</p>
+<h3>Dec 1, 2026 01:22:49 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0">Ended</p>
+<h3>Dec 1, 2026 01:27:24 AM</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-pass">Features Passed</p>
+<h3>0</h3>
+</div></div>
+</div>
+<div class="col-md-3">
+<div class="card"><div class="card-body">
+<p class="m-b-0 text-fail">Features Failed</p>
+<h3>1</h3>
+</div></div>
+</div>
+</div>
+<div class="row">
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Features</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='parent-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='0%'>
+<b>0</b> features passed
+</small>
+</div>
+<div>
+<small data-tooltip='100%'><b>1</b> features failed,
+<b>0</b> skipped, <b data-tooltip='0%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Scenarios</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='child-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='90%'><b>9</b> scenarios passed</small></div>
+<div>
+<small data-tooltip='10%'><b>1</b> scenarios failed,
+<b>0</b> skipped, <b data-tooltip='%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+<div class="card">
+<div class="card-header">
+<h6 class="card-title">Steps</h6>
+</div>
+<div class="card-body">
+<div class="">
+<canvas id='grandchild-analysis' width='115' height='90'></canvas>
+</div>
+</div>
+<div class="card-footer">
+<div><small data-tooltip='96%'><b>135</b> steps passed</small></div>
+<div>
+<small data-tooltip='1%'><b>2</b> steps failed,
+<b>3</b> skipped, <b data-tooltip='%'>0</b> others
+</small>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="row"><div class="col-md-12">
+<div class="card"><div class="card-header"><p>Timeline</p></div>
+<div class="card-body pt-0"><div>
+<canvas id="timeline" height="120"></canvas>
+</div></div>
+</div>
+</div></div>
+<script>
+var timeline = {
+"mobile_commands_all":247.94
+};
+</script>
+<div class="row">
+<div class="col-lg-6 col-md-12 category-container">
+<div class="card">
+<div class="card-header"><p>Tags</p></div>
+<div class="card-body pb-0 pt-0"><table class="table table-sm table-bordered">
+<thead><tr class="bg-gray"><th>Name</th><th>Passed</th><th>Failed</th><th>Skipped</th><th>Others</th><th>Passed %</th></tr></thead><tbody>
+<tr>
+<td>@mobile_10</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_enter</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@mobile_11</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_navigation</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_list_interactions</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@mobile_1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_scroll</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_app_handling</td>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@mobile_6</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_clear_text</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@src_read</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@mobile_13</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>@mobile_12</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_click</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_type</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_wait</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@mobile_9</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@mobile_7</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@mobile_2</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@all_mobile</td>
+<td>9</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>90%</td>
+</tr>
+<tr>
+<td>@mobile_3</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>@src_hide_keyboard</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+</div>
+</div>
+</div>
+<script>
+var statusGroup = {
+parentCount: 5,
+passParent: 0,
+failParent: 1,
+warningParent: 0,
+skipParent: 0,
+childCount: 5,
+passChild: 9,
+failChild: 1,
+warningChild: 0,
+skipChild: 0,
+infoChild: 0,
+grandChildCount: 5,
+passGrandChild: 135,
+failGrandChild: 2,
+warningGrandChild: 0,
+skipGrandChild: 3,
+infoGrandChild: 0,
+eventsCount: 5,
+};
+</script>        </div>
+      </div>
+    </div>
+  </div>
+<script src="https://cdn.jsdelivr.net/gh/extent-framework/extent-github-cdn@ce8b10435bcbae260c334c0d0c6b61d2c19b6168/spark/js/spark-script.js"></script>
+<script type="text/javascript">
+            
+                $(document).ready(function() {
+                    $('.logo-content').html('<img src="https://your-logo-url.png" class="logo" />');
+
+                    function shortName(path) {
+                        if (typeof path !== 'string') return path;
+                        var s = path.replace(/\\/g, '/');
+                        var i = s.lastIndexOf('/');
+                        return i >= 0 ? s.substring(i + 1) : s;
+                    }
+                    function getLeftPanel() {
+                        var left = document.querySelector('.nav, .nav-wrapper, .col-md-3, .col-sm-3, [class*="sidebar"], [class*="nav-"]');
+                        if (!left && document.querySelector('.row')) left = document.querySelector('.row').firstElementChild;
+                        return left;
+                    }
+
+                    function shortenLeftPanelNames() {
+                        var left = getLeftPanel();
+                        if (!left) return;
+                        left.querySelectorAll('[class*="test"], [class*="node"], [class*="feature"], .list-group-item, a, span').forEach(function(el) {
+                            if (el.children.length > 0) return;
+                            var text = (el.textContent || '').trim();
+                            if (text && (text.indexOf('/') >= 0 || text.indexOf('\\') >= 0) && text.length > 3) {
+                                el.textContent = shortName(text);
+                            }
+                        });
+                    }
+
+                    function collapseLeftPanel() {
+                        var left = getLeftPanel();
+                        if (!left) return;
+                        left.querySelectorAll('.collapse.show, .collapsible-body').forEach(function(node) {
+                            node.classList.remove('show');
+                            node.style.display = 'none';
+                        });
+                        left.querySelectorAll('.test-contents').forEach(function(node) {
+                            node.classList.add('d-none');
+                            node.style.display = 'none';
+                        });
+                        left.querySelectorAll('.toggle[aria-expanded="true"], .collapsible-header[aria-expanded="true"], .card-toggle[aria-expanded="true"]').forEach(function(node) {
+                            node.setAttribute('aria-expanded', 'false');
+                        });
+                    }
+
+                    function getRightPanel() {
+                        var right = document.querySelector('.col-md-9, .col-sm-9, [class*="col-"][class*="-9"]');
+                        if (right) return right;
+                        var row = document.querySelector('.row');
+                        if (row && row.children.length >= 2) return row.children[1];
+                        return document.querySelector('[class*="content"]') || document.body;
+                    }
+
+                    function forceExpand(root) {
+                        var scope = root || document;
+                        scope.querySelectorAll('.test-contents.d-none').forEach(function(node) {
+                            node.classList.remove('d-none');
+                        });
+                        scope.querySelectorAll('.test-contents').forEach(function(node) {
+                            node.style.display = 'block';
+                        });
+                        scope.querySelectorAll('.collapse, .collapsible-body').forEach(function(node) {
+                            if (!node.classList.contains('show')) {
+                                node.classList.add('show');
+                            }
+                            node.style.display = 'block';
+                        });
+                        scope.querySelectorAll('.toggle[aria-expanded="false"], .collapsible-header[aria-expanded="false"], .card-toggle[aria-expanded="false"]').forEach(function(node) {
+                            node.setAttribute('aria-expanded', 'true');
+                        });
+                    }
+
+                    function triggerExpand() {
+                        var rightPanel = getRightPanel();
+                        forceExpand(rightPanel);
+                        rightPanel.querySelectorAll('.et').forEach(function(btn) {
+                            if (btn && btn.click) {
+                                btn.click();
+                            }
+                        });
+                    }
+
+                    /** Ensure fail/skip/warning step rows are visible (live report often loads mid-scenario). */
+                    function revealNonPassSteps(root) {
+                        var scope = root || document;
+                        var badges = scope.querySelectorAll(
+                            '.badge.fail, .badge.log-fail, .badge.skip, .badge.log-skip, '
+                            + '.badge.warning, .badge.log-warning, .log-status-fail, .log-status-skip, .log-status-warning'
+                        );
+                        badges.forEach(function(badge) {
+                            var row = badge.closest('tr');
+                            if (row) {
+                                row.style.display = '';
+                                row.classList.remove('d-none');
+                            }
+                            var block = badge.closest('.test-contents, .test-content, .detail-body');
+                            if (block) {
+                                block.classList.remove('d-none');
+                                block.style.display = 'block';
+                            }
+                            var collapse = badge.closest('.collapse');
+                            if (collapse) {
+                                collapse.classList.add('show');
+                                collapse.style.display = 'block';
+                            }
+                        });
+                        scope.querySelectorAll('.test-contents.d-none').forEach(function(node) {
+                            if (node.querySelector('.badge.fail, .badge.log-fail, .badge.skip, .badge.log-skip, .badge.warning, .badge.log-warning')) {
+                                node.classList.remove('d-none');
+                                node.style.display = 'block';
+                            }
+                        });
+                    }
+
+                    collapseLeftPanel();
+                    triggerExpand();
+                    revealNonPassSteps(getRightPanel());
+                    shortenLeftPanelNames();
+                    /* No setInterval/MutationObserver: they re-run expand and reset scroll in the right panel */
+                });
+            
+        </script></body>
+</html>

@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Performance Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@1.1.1/dist/chartjs-chart-matrix.min.js"></script>
+    <style>
+        .card { margin-bottom: 20px; }
+        .table { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">Test Performance Dashboard</h1>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Step Duration Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="stepDurationChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Feature-wise Performance</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="featurePerformanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Slowest Steps</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Scenario</th>
+                                        <th>Step</th>
+                                        <th>Duration (ms)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="slowestStepsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Platform Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="platformComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Scenario Timeline</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Flagged Steps (Consistently Slow)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Step</th>
+                                        <th>Occurrences</th>
+                                        <th>Avg Duration (ms)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="flaggedStepsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Step Duration Trends for Slow Steps (Current Run)</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="stepTrendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Step Duration Distribution Chart
+        new Chart(document.getElementById('stepDurationChart'), {
+            type: 'bar',
+            data: {
+                labels: ["read value from \"Display\" and ...","click \"Display\"","clear text from \"dark\" with ex...","select \"2 minutes\" from list \"...","check that screen contains \"Me...","check that screen contains \"da...","relaunch the app","click \"Sound \u0026 vibration\" with...","go to next element","slide the \"Media volume\" slide...","check that screen contains \"br...","press s","check that screen contains \"Ai...","capture screenshot","reset app \"default\"","check that screen contains \"So...","scroll down until screen conta...","type \"bright\"","click \"Search settings\"","scroll up until screen contain...","check that screen contains \"Sy...","check that screen contains \"Ne...","slide the \"Media volume\" by 50...","slide the \"Media volume\" by 25...","print value of \"itemText\"","click on the element to the ab...","[App Launch]","go back","generate \"Sound \u0026 vibration\" a...","select index 2 from list \"Scre...","select index 1 from list \"Scre...","read variable \"itemText\" and p...","check that screen contains \"Sc...","check that screen contains \"Co...","restore the app to the foregro...","check that screen contains \"Da...","enter \"dark\"","check that variable {itemText}...","press BACKSPACE","click on the element to the be...","select \"1 minute\" from list \"S...","press ENTER","hide keyboard","click \"{itemName}\" with exact ..."],
+                datasets: [{
+                    label: 'Average Duration (ms)',
+                    data: [116.0,12839.2,98.0,1185.0,250.5,2983.0,1858.0,6828.0,0.0,1496.0,0.0,0.0,97.0,790.5,1933.7272727272727,30477.5,2439.0,0.0,1432.0,1478.0,136.0,2729.777777777778,1873.0,1299.0,1.0,1451.0,2215.0,101.81818181818181,15.0,732.0,758.0,0.0,159.33333333333334,252.0,125.0,309.0,326.0,2.0,0.0,1513.0,1257.0,0.0,1244.0,43947.0],
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                // Use the full label from the mapping
+                                const label = context[0].label;
+                                return stepLabelMap[label] || label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 30,
+                            autoSkip: false
+                        }
+                    },
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Feature Performance Chart
+        new Chart(document.getElementById('featurePerformanceChart'), {
+            type: 'pie',
+            data: {
+                labels: ["generate \"Sound \u0026 vibration\" and save it as \"itemName\"","check that screen contains \"Connected devices\"","select \"2 minutes\" from list \"Screen timeout\" with exact phrase","scroll up until screen contains \"Network \u0026 internet\"","click \"Display\"","scroll down until screen contains \"System\" with exact phrase","scroll down until screen contains \"System\"","check that screen contains \"Network \u0026 internet\"","scroll up until screen contains \"Network \u0026 internet\" with exact phrase","check that screen contains \"Sound \u0026 vibration\"","relaunch the app","go to next element","select \"1 minute\" from list \"Screen timeout\"","press s","check that screen contains \"Screen timeout\"","read variable \"itemText\" and print the value","capture screenshot","check that screen contains \"Airplane mode\"","reset app \"default\"","check that screen contains \"bright\"","check that screen contains \"System\"","click on the element to the below of \"Network \u0026 internet\"","type \"bright\"","select index 1 from list \"Screen timeout\" with exact phrase","click on the element to the above of \"Connected devices\"","click \"Search settings\"","select index 2 from list \"Screen timeout\"","click \"{itemName}\" with exact phrase","print value of \"itemText\"","read value from \"Display\" and save it as \"itemText\"","check that screen contains \"Dark theme\"","restore the app to the foreground","[App Launch]","go back","check that screen contains \"dark\"","slide the \"Media volume\" slider","enter \"dark\"","press BACKSPACE","clear text from \"dark\" with exact phrase","check that variable {itemText} is equals to \"Display \u0026 touch\" and continue","click \"Sound \u0026 vibration\" with exact phrase","press ENTER","check that screen contains \"Media volume\"","hide keyboard","slide the \"Media volume\" by 25 points to the left","slide the \"Media volume\" by 50 points to the right"],
+                datasets: [{
+                    data: [15.0,252.0,1185.0,1469.0,12839.2,2388.0,2490.0,2729.777777777778,1487.0,30477.5,1858.0,0.0,1257.0,0.0,159.33333333333334,0.0,790.5,97.0,1933.7272727272727,0.0,136.0,1513.0,0.0,758.0,1451.0,1432.0,732.0,43947.0,1.0,116.0,309.0,125.0,2215.0,101.81818181818181,2983.0,1496.0,326.0,0.0,98.0,2.0,6828.0,0.0,250.5,1244.0,1299.0,1873.0],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(153, 102, 255, 0.5)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Populate Slowest Steps Table
+        const slowestSteps = [{"feature":"all_mobile.feature","scenario":"read value and use {variable} in click","step":"check that screen contains \"Sound \u0026 vibration\"","duration":60250},{"feature":"all_mobile.feature","scenario":"wait for \"\u003cstring\u003e\" and go to next element","step":"click \"Display\"","duration":60128},{"feature":"all_mobile.feature","scenario":"read value and use {variable} in click","step":"click \"{itemName}\" with exact phrase","duration":43947},{"feature":"all_mobile.feature","scenario":"click","step":"click \"Sound \u0026 vibration\" with exact phrase","duration":12798},{"feature":"all_mobile.feature","scenario":"relaunch the app and restore the app to the foreground","step":"check that screen contains \"Network \u0026 internet\"","duration":11298},{"feature":"all_mobile.feature","scenario":"click","step":"check that screen contains \"Network \u0026 internet\"","duration":11288},{"feature":"all_mobile.feature","scenario":"enter, type, press, hide keyboard and clear text in the settings search (keep this last)","step":"check that screen contains \"dark\"","duration":2983},{"feature":"all_mobile.feature","scenario":"scroll (up|down) until screen contains \"\u003cstring\u003e\"","step":"scroll down until screen contains \"System\"","duration":2490},{"feature":"all_mobile.feature","scenario":"scroll (up|down) until screen contains \"\u003cstring\u003e\"","step":"scroll down until screen contains \"System\" with exact phrase","duration":2388},{"feature":"all_mobile.feature","scenario":"reset app \"default\" opens the Settings home (run this first)","step":"reset app \"default\"","duration":2381}];
+        const tableBody = document.getElementById('slowestStepsTable');
+        slowestSteps.forEach(step => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${step.feature}</td>
+                <td>${step.scenario}</td>
+                <td>${step.step}</td>
+                <td>${step.duration}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // Platform Comparison Chart
+        const platformLabels = ["UnknownApp"];
+        const platformData = [3616.8467153284673];
+        new Chart(document.getElementById('platformComparisonChart'), {
+            type: 'bar',
+            data: {
+                labels: platformLabels,
+                datasets: [{
+                    label: 'Avg Step Duration (ms)',
+                    data: platformData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const scenarioTimeline = [{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"reset app \"default\" opens the Settings home (run this first)","start":"2026-11-30T06:44:08.997920Z","end":"2026-11-30T06:44:24.814713Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"relaunch the app and restore the app to the foreground","start":"2026-11-30T06:44:24.855890Z","end":"2026-11-30T06:44:48.806267Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"click","start":"2026-11-30T06:44:48.823087Z","end":"2026-11-30T06:45:40.383882Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"scroll (up|down) until screen contains \"\u003cstring\u003e\"","start":"2026-11-30T06:45:40.398940Z","end":"2026-11-30T06:46:01.916672Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"slide the \"\u003cstring\u003e\" by \u003cint\u003e points to the (right|left)","start":"2026-11-30T06:46:01.931231Z","end":"2026-11-30T06:46:24.782931Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"select from list \"\u003cstring\u003e\" (Screen timeout on the Display page)","start":"2026-11-30T06:46:24.807441Z","end":"2026-11-30T06:46:38.791863Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"select index \u003cint\u003e from list \"\u003cstring\u003e\" with exact phrase (Screen timeout on the Display page)","start":"2026-11-30T06:46:38.817996Z","end":"2026-11-30T06:46:57.985807Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"read value and use {variable} in click","start":"2026-11-30T06:46:58.008837Z","end":"2026-11-30T06:48:49.475486Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"wait for \"\u003cstring\u003e\" and go to next element","start":"2026-11-30T06:48:50.610819Z","end":"2026-11-30T06:49:55.644277Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261129_224325/src/test/java/com/nimble/feature/all_mobile.feature","scenario":"enter, type, press, hide keyboard and clear text in the settings search (keep this last)","start":"2026-11-30T06:49:56.084752Z","end":"2026-11-30T06:50:11.700661Z"}];
+
+        // Convert ISO strings to Date objects and calculate durations
+        const labels = scenarioTimeline.map(s => s.scenario);
+        const starts = scenarioTimeline.map(s => new Date(s.start).getTime());
+        const ends = scenarioTimeline.map(s => new Date(s.end).getTime());
+        const durations = ends.map((end, i) => end - starts[i]);
+
+        const data = {
+            labels: labels,
+            datasets: [{
+                label: 'Execution Time (ms)',
+                data: labels.map((_, i) => [starts[i], ends[i]]),
+                backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        };
+
+        new Chart(document.getElementById('timelineChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Scenario Execution',
+                    data: durations,
+                    backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    // For horizontal bar
+                    indexAxis: 'y'
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Duration (ms)' }
+                    }
+                }
+            }
+        });
+
+        const flaggedSteps = [{"avg_duration":4038.3333333333335,"count":3,"step":"[App Launch]"},{"avg_duration":20638.714285714286,"count":7,"step":"check that screen contains \"Dark theme\""},{"avg_duration":7471.076923076923,"count":13,"step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":6953.307692307692,"count":13,"step":"click \"Display\""},{"avg_duration":3906.0,"count":3,"step":"click \"Search settings\""},{"avg_duration":3928.3333333333335,"count":3,"step":"relaunch the app"},{"avg_duration":3175.090909090909,"count":33,"step":"reset app \"default\""},{"avg_duration":32430.0,"count":3,"step":"scroll down until screen contains \"System\""}];
+        const stepTrends = [{"avg_duration":6995.0,"build":"20261129_213027292","step":"[App Launch]"},{"avg_duration":2905.0,"build":"20261129_215507383","step":"[App Launch]"},{"avg_duration":2215.0,"build":"20261129_224331213","step":"[App Launch]"},{"avg_duration":790.5,"build":"20261129_224331213","step":"capture screenshot"},{"avg_duration":60360.0,"build":"20261129_215507383","step":"check that screen contains \"Brightness level\""},{"avg_duration":25363.666666666668,"build":"20261129_213027292","step":"check that screen contains \"Dark theme\""},{"avg_duration":22554.333333333332,"build":"20261129_215507383","step":"check that screen contains \"Dark theme\""},{"avg_duration":717.0,"build":"20261129_224331213","step":"check that screen contains \"Dark theme\""},{"avg_duration":12406.0,"build":"20261129_213027292","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":4709.6,"build":"20261129_215507383","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":5988.0,"build":"20261129_224331213","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":611.0,"build":"20261129_215507383","step":"check that screen contains \"Screen timeout\""},{"avg_duration":30477.5,"build":"20261129_224331213","step":"check that screen contains \"Sound \u0026 vibration\""},{"avg_duration":2983.0,"build":"20261129_224331213","step":"check that screen contains \"dark\""},{"avg_duration":60054.0,"build":"20261129_213027292","step":"click \"Battery\" with exact phrase"},{"avg_duration":60053.0,"build":"20261129_215507383","step":"click \"Battery\" with exact phrase"},{"avg_duration":7337.5,"build":"20261129_213027292","step":"click \"Display\""},{"avg_duration":1920.3333333333333,"build":"20261129_215507383","step":"click \"Display\""},{"avg_duration":12839.2,"build":"20261129_224331213","step":"click \"Display\""},{"avg_duration":2739.0,"build":"20261129_213027292","step":"click \"Search settings\""},{"avg_duration":7547.0,"build":"20261129_215507383","step":"click \"Search settings\""},{"avg_duration":1432.0,"build":"20261129_224331213","step":"click \"Search settings\""},{"avg_duration":6828.0,"build":"20261129_224331213","step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":60254.0,"build":"20261129_215507383","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":43947.0,"build":"20261129_224331213","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":1451.0,"build":"20261129_224331213","step":"click on the element to the above of \"Connected devices\""},{"avg_duration":1513.0,"build":"20261129_224331213","step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":11332.0,"build":"20261129_213027292","step":"enter \"dark\""},{"avg_duration":4585.0,"build":"20261129_215507383","step":"enter \"dark\""},{"avg_duration":1128.0,"build":"20261129_215507383","step":"go to next element"},{"avg_duration":1244.0,"build":"20261129_224331213","step":"hide keyboard"},{"avg_duration":1186.0,"build":"20261129_213027292","step":"long press \"Display\""},{"avg_duration":5667.0,"build":"20261129_213027292","step":"relaunch the app"},{"avg_duration":4260.0,"build":"20261129_215507383","step":"relaunch the app"},{"avg_duration":1858.0,"build":"20261129_224331213","step":"relaunch the app"},{"avg_duration":5880.888888888889,"build":"20261129_213027292","step":"reset app \"default\""},{"avg_duration":2352.230769230769,"build":"20261129_215507383","step":"reset app \"default\""},{"avg_duration":1933.7272727272727,"build":"20261129_224331213","step":"reset app \"default\""},{"avg_duration":567.0,"build":"20261129_213027292","step":"restore the app to the foreground"},{"avg_duration":608.0,"build":"20261129_215507383","step":"restore the app to the foreground"},{"avg_duration":70483.0,"build":"20261129_213027292","step":"scroll down until screen contains \"System\""},{"avg_duration":24317.0,"build":"20261129_215507383","step":"scroll down until screen contains \"System\""},{"avg_duration":2490.0,"build":"20261129_224331213","step":"scroll down until screen contains \"System\""},{"avg_duration":2388.0,"build":"20261129_224331213","step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":1469.0,"build":"20261129_224331213","step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":1487.0,"build":"20261129_224331213","step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":1231.0,"build":"20261129_215507383","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1257.0,"build":"20261129_224331213","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1541.0,"build":"20261129_215507383","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":1185.0,"build":"20261129_224331213","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":699.0,"build":"20261129_215507383","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":758.0,"build":"20261129_224331213","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":743.0,"build":"20261129_215507383","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":732.0,"build":"20261129_224331213","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":1299.0,"build":"20261129_224331213","step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1873.0,"build":"20261129_224331213","step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1496.0,"build":"20261129_224331213","step":"slide the \"Media volume\" slider"},{"avg_duration":4689.0,"build":"20261129_213027292","step":"tap near \"Display\" with offset x 200"},{"avg_duration":2351.0,"build":"20261129_215507383","step":"tap near \"Display\" with offset x 200"}];
+
+        // Populate Flagged Steps Table
+        const flaggedTable = document.getElementById('flaggedStepsTable');
+        flaggedSteps.forEach(step => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${step.step}</td>
+                <td>${step.count}</td>
+                <td>${step.avg_duration.toFixed(2)}</td>
+            `;
+            flaggedTable.appendChild(row);
+        });
+
+        // Prepare data for Step Trends Chart
+        const builds = [...new Set(stepTrends.map(t => t.build))];
+        const steps = [...new Set(stepTrends.map(t => t.step))];
+        const datasets = steps.map(step => {
+            return {
+                label: step,
+                data: builds.map(build => {
+                    const found = stepTrends.find(t => t.build === build && t.step === step);
+                    return found ? found.avg_duration : null;
+                }),
+                fill: false,
+                borderColor: '#' + Math.floor(Math.random()*16777215).toString(16),
+                tension: 0.1
+            };
+        });
+
+        new Chart(document.getElementById('stepTrendsChart'), {
+            type: 'line',
+            data: {
+                labels: builds,
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Step Duration Trends for Slow Steps (Current Run)'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Avg Duration (ms)' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

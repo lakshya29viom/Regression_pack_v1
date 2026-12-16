@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Performance Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@1.1.1/dist/chartjs-chart-matrix.min.js"></script>
+    <style>
+        .card { margin-bottom: 20px; }
+        .table { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">Test Performance Dashboard</h1>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Step Duration Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="stepDurationChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Feature-wise Performance</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="featurePerformanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Slowest Steps</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Scenario</th>
+                                        <th>Step</th>
+                                        <th>Duration (ms)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="slowestStepsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Platform Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="platformComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Scenario Timeline</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Flagged Steps (Consistently Slow)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Step</th>
+                                        <th>Occurrences</th>
+                                        <th>Avg Duration (ms)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="flaggedStepsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Step Duration Trends for Slow Steps (Current Run)</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="stepTrendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Step Duration Distribution Chart
+        new Chart(document.getElementById('stepDurationChart'), {
+            type: 'bar',
+            data: {
+                labels: ["check that response {deleteRes...","check that response {putRespon...","check that response {missingRe...","print value of \"loginUser\"","check that API response {userB...","check that API response {putRe...","check that API response {meRes...","check that variable {userId} i...","check that response {userRespo...","compose a delete request to \"h...","print value of \"firstName\"","check that API response {patch...","check that response {patchResp...","print value of \"authToken\"","print value of \"userId3\"","execute and save the response ...","check that API response {login...","check that response {meRespons...","[App Launch]","with the below JSON request","check that API response {userR...","compose a get request to \"http...","compose a post request to \"htt...","compose a patch request to \"ht...","check that response {userByIdR...","check that response {postRespo...","check that response {loginResp...","check that API response {delet...","extract value from API respons...","check that variable {firstName...","print value of \"userId\"","check that API response {postR...","compose a put request to \"http..."],
+                datasets: [{
+                    label: 'Average Duration (ms)',
+                    data: [0.0,0.0,0.0,1.0,0.0,0.0,1.0,1.0,3.5,1.0,7.0,1.0,0.0,2.0,1.0,188.35714285714286,0.0,0.0,5.0,1.5,14.5,1.2857142857142858,0.5,1.0,0.0,1.0,0.5,1.0,1.0,1.0,0.0,1.0,1.0],
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                // Use the full label from the mapping
+                                const label = context[0].label;
+                                return stepLabelMap[label] || label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 30,
+                            autoSkip: false
+                        }
+                    },
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Feature Performance Chart
+        new Chart(document.getElementById('featurePerformanceChart'), {
+            type: 'pie',
+            data: {
+                labels: ["check that response {postResponse} has \"201\" as status code and continue","compose a get request to \"https://dummyjson.com/products/0\" with headers","compose a put request to \"https://dummyjson.com/products/1\" with headers","print value of \"loginUser\"","extract value from API response {userResponse3} at \"$.id\" and save it as \"userId3\"","extract value from API response {loginResponse6} at \"$.accessToken\" and save it as \"authToken\"","compose a get request to \"https://dummyjson.com/users/1\" with headers","execute and save the response as \"missingResponse\"","execute and save the response as \"userResponse3\"","check that response {userByIdResponse} has \"200\" as status code","print value of \"userId3\"","execute and save the response as \"loginResponse6\"","compose a patch request to \"https://dummyjson.com/products/1\" with headers","check that API response {loginResponse} contains \"emilys\" at \"$.username\"","check that API response {patchResponse} contains \"Patched title\" at \"$.title\"","execute and save the response as \"putResponse\"","check that API response {userByIdResponse} contains \"emilys\" at \"$.username\"","check that response {missingResponse} has \"404\" as status code","execute and save the response as \"loginResponse\"","check that API response {meResponse} contains \"emilys\" at \"$.username\"","execute and save the response as \"postResponse\"","extract value from API response {userResponse2} at \"$.firstName\" and save it as \"firstName\"","check that variable {firstName} is equals to \"Emily\"","execute and save the response as \"userResponse\"","check that API response {deleteResponse} contains \"true\" at \"$.isDeleted\"","execute and save the response as \"loginResponse5\"","check that response {meResponse} has \"200\" as status code","check that API response {loginResponse5} contains \"emilys\" at \"$.username\"","check that response {patchResponse} has \"200\" as status code and continue","check that response {userResponse} has \"200\" as status code and continue","check that API response {putResponse} contains \"iPhone Galaxy +1\" at \"$.title\"","compose a delete request to \"https://dummyjson.com/products/1\" with headers","execute and save the response as \"userResponse5\"","compose a post request to \"https://dummyjson.com/auth/login\" with headers","check that response {deleteResponse} has \"200\" as status code and continue","check that response {loginResponse} has \"200\" as status code","execute and save the response as \"userByIdResponse\"","print value of \"firstName\"","check that API response {postResponse} contains \"BMW Pencil\" at \"$.title\"","print value of \"authToken\"","compose a get request to \"https://dummyjson.com/users/{userId3}\" with headers","extract value from API response {userResponse5} at \"$.username\" and save it as \"loginUser\"","check that response {userResponse} has \"200\" as status code","check that response {loginResponse5} has \"200\" as status code","check that variable {userId} is equals to \"1\"","execute and save the response as \"deleteResponse\"","[App Launch]","with the below JSON request","execute and save the response as \"meResponse\"","extract value from API response {userResponse2} at \"$.id\" and save it as \"userId\"","check that API response {userResponse} contains \"Emily\" at \"$.firstName\"","compose a post request to \"https://dummyjson.com/products/add\" with headers","execute and save the response as \"userResponse2\"","execute and save the response as \"patchResponse\"","compose a get request to \"https://dummyjson.com/auth/me\" with headers","check that response {putResponse} has \"200\" as status code and continue","check that API response {userResponse} contains \"emilys\" at \"$.username\"","print value of \"userId\""],
+                datasets: [{
+                    data: [1.0,1.0,1.0,1.0,1.0,1.0,2.0,129.0,124.0,0.0,1.0,107.0,1.0,0.0,1.0,294.0,0.0,0.0,165.0,1.0,101.0,1.0,1.0,877.0,1.0,124.0,0.0,0.0,0.0,1.0,0.0,1.0,143.0,0.3333333333333333,0.0,1.0,111.0,7.0,1.0,2.0,0.0,1.0,6.0,0.0,1.0,120.0,5.0,1.5,126.0,1.0,1.0,1.0,119.0,97.0,0.0,0.0,28.0,0.0],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(153, 102, 255, 0.5)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Populate Slowest Steps Table
+        const slowestSteps = [{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"userResponse\"","duration":877},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"putResponse\"","duration":294},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"loginResponse\"","duration":165},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"userResponse5\"","duration":143},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"missingResponse\"","duration":129},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"meResponse\"","duration":126},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"userResponse3\"","duration":124},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"loginResponse5\"","duration":124},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"deleteResponse\"","duration":120},{"feature":"api.feature","scenario":"api steps that passed","step":"execute and save the response as \"userResponse2\"","duration":119}];
+        const tableBody = document.getElementById('slowestStepsTable');
+        slowestSteps.forEach(step => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${step.feature}</td>
+                <td>${step.scenario}</td>
+                <td>${step.step}</td>
+                <td>${step.duration}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // Platform Comparison Chart
+        const platformLabels = ["UnknownApp"];
+        const platformData = [742.2801556420234];
+        new Chart(document.getElementById('platformComparisonChart'), {
+            type: 'bar',
+            data: {
+                labels: platformLabels,
+                datasets: [{
+                    label: 'Avg Step Duration (ms)',
+                    data: platformData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const scenarioTimeline = [{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1794224359403/execution_20261126_001410/src/test/java/com/nimble/feature/api.feature","scenario":"api steps that passed","start":"2026-11-26T08:14:18.577754Z","end":"2026-11-26T08:14:21.823397Z"}];
+
+        // Convert ISO strings to Date objects and calculate durations
+        const labels = scenarioTimeline.map(s => s.scenario);
+        const starts = scenarioTimeline.map(s => new Date(s.start).getTime());
+        const ends = scenarioTimeline.map(s => new Date(s.end).getTime());
+        const durations = ends.map((end, i) => end - starts[i]);
+
+        const data = {
+            labels: labels,
+            datasets: [{
+                label: 'Execution Time (ms)',
+                data: labels.map((_, i) => [starts[i], ends[i]]),
+                backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        };
+
+        new Chart(document.getElementById('timelineChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Scenario Execution',
+                    data: durations,
+                    backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    // For horizontal bar
+                    indexAxis: 'y'
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Duration (ms)' }
+                    }
+                }
+            }
+        });
+
+        const flaggedSteps = [{"avg_duration":896.0,"count":4,"step":"capture screenshot"},{"avg_duration":5311.0,"count":3,"step":"check that screen contains \"Data Tables\""}];
+        const stepTrends = [{"avg_duration":950.3333333333334,"build":"20261123_012043351","step":"capture screenshot"},{"avg_duration":733.0,"build":"20261123_021412078","step":"capture screenshot"},{"avg_duration":5304.0,"build":"20261123_014411466","step":"check that screen contains \"Data Tables\""},{"avg_duration":5317.0,"build":"20261123_014643679","step":"check that screen contains \"Data Tables\""},{"avg_duration":5312.0,"build":"20261123_020713460","step":"check that screen contains \"Data Tables\""},{"avg_duration":5511.0,"build":"20261123_012043351","step":"click \"Large \u0026 Deep DOM\""},{"avg_duration":68097.5,"build":"20261123_011310183","step":"click on the element with class \"home-link\""},{"avg_duration":877.0,"build":"20261126_001415594","step":"execute and save the response as \"userResponse\""},{"avg_duration":7867.0,"build":"20261123_021106518","step":"slide the \"range\" slider"}];
+
+        // Populate Flagged Steps Table
+        const flaggedTable = document.getElementById('flaggedStepsTable');
+        flaggedSteps.forEach(step => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${step.step}</td>
+                <td>${step.count}</td>
+                <td>${step.avg_duration.toFixed(2)}</td>
+            `;
+            flaggedTable.appendChild(row);
+        });
+
+        // Prepare data for Step Trends Chart
+        const builds = [...new Set(stepTrends.map(t => t.build))];
+        const steps = [...new Set(stepTrends.map(t => t.step))];
+        const datasets = steps.map(step => {
+            return {
+                label: step,
+                data: builds.map(build => {
+                    const found = stepTrends.find(t => t.build === build && t.step === step);
+                    return found ? found.avg_duration : null;
+                }),
+                fill: false,
+                borderColor: '#' + Math.floor(Math.random()*16777215).toString(16),
+                tension: 0.1
+            };
+        });
+
+        new Chart(document.getElementById('stepTrendsChart'), {
+            type: 'line',
+            data: {
+                labels: builds,
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Step Duration Trends for Slow Steps (Current Run)'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Avg Duration (ms)' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

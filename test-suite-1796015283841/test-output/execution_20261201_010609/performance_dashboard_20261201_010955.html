@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Performance Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-chart-matrix@1.1.1/dist/chartjs-chart-matrix.min.js"></script>
+    <style>
+        .card { margin-bottom: 20px; }
+        .table { margin-bottom: 0; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="mb-4">Test Performance Dashboard</h1>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Step Duration Distribution</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="stepDurationChart" height="200"></canvas>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Feature-wise Performance</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="featurePerformanceChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Slowest Steps</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Feature</th>
+                                        <th>Scenario</th>
+                                        <th>Step</th>
+                                        <th>Duration (ms)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="slowestStepsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Platform Comparison</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="platformComparisonChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Scenario Timeline</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="timelineChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Flagged Steps (Consistently Slow)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Step</th>
+                                        <th>Occurrences</th>
+                                        <th>Avg Duration (ms)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="flaggedStepsTable">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Step Duration Trends for Slow Steps (Current Run)</h5>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="stepTrendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Step Duration Distribution Chart
+        new Chart(document.getElementById('stepDurationChart'), {
+            type: 'bar',
+            data: {
+                labels: ["[App Launch]","check that screen does not con...","long press \"Display\"","clear text from the 1st \"dark\"","clear text from \"dark\" with ex...","clear text from the 1st \"dark\"...","tap near \"Display\" with offset...","type \"w\"","check that screen contains \"Da...","enter \"dark\"","press BACKSPACE","reset app \"default\"","click \"Search settings\"","hide keyboard","enter \"zqxk\"","check that screen contains \"Ne..."],
+                datasets: [{
+                    label: 'Average Duration (ms)',
+                    data: [2116.0,15093.75,147.0,234.0,149.0,60007.0,439.0,1506.0,1.0,316.0,80.0,1737.6666666666667,1223.25,1716.75,172.0,0.0],
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(context) {
+                                // Use the full label from the mapping
+                                const label = context[0].label;
+                                return stepLabelMap[label] || label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        ticks: {
+                            maxRotation: 45,
+                            minRotation: 30,
+                            autoSkip: false
+                        }
+                    },
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Feature Performance Chart
+        new Chart(document.getElementById('featurePerformanceChart'), {
+            type: 'pie',
+            data: {
+                labels: ["check that screen contains \"Dark theme\"","[App Launch]","long press \"Display\"","check that screen does not contain \"zqxkw\"","clear text from the 1st \"dark\"","check that screen contains \"Network \u0026 internet\"","type \"w\"","enter \"dark\"","press BACKSPACE","clear text from the 1st \"dark\" with exact phrase","tap near \"Display\" with offset x 200","check that screen does not contain \"dark\"","clear text from \"dark\" with exact phrase","reset app \"default\"","click \"Search settings\"","enter \"zqxk\"","hide keyboard"],
+                datasets: [{
+                    data: [1.0,2116.0,147.0,191.0,234.0,0.0,1506.0,316.0,80.0,60007.0,439.0,20061.333333333332,149.0,1737.6666666666667,1223.25,172.0,1716.75],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.5)',
+                        'rgba(54, 162, 235, 0.5)',
+                        'rgba(255, 206, 86, 0.5)',
+                        'rgba(75, 192, 192, 0.5)',
+                        'rgba(153, 102, 255, 0.5)'
+                    ]
+                }]
+            },
+            options: {
+                responsive: true
+            }
+        });
+
+        // Populate Slowest Steps Table
+        const slowestSteps = [{"feature":"known_error.feature","scenario":"clear text from the \u003cordinal\u003e \"\u003cstring\u003e\" (the step passes but the field is not cleared, or it fails with index 2 was requested)","step":"check that screen does not contain \"dark\"","duration":60184},{"feature":"known_error.feature","scenario":"clear text from the \u003cordinal\u003e \"\u003cstring\u003e\" with exact phrase (has only 1 matching targets, but index 2 was requested)","step":"clear text from the 1st \"dark\" with exact phrase","duration":60007},{"feature":"known_error.feature","scenario":"clear text from \"\u003cstring\u003e\" with exact phrase (has only 1 matching targets, but index 2 was requested)","step":"hide keyboard","duration":3653},{"feature":"known_error.feature","scenario":"clear text from the \u003cordinal\u003e \"\u003cstring\u003e\" with exact phrase (has only 1 matching targets, but index 2 was requested)","step":"click \"Search settings\"","duration":2124},{"feature":"[App Luanch]","scenario":"[App Launch]","step":"[App Launch]","duration":2116},{"feature":"known_error.feature","scenario":"tap near \"\u003cstring\u003e\" with offset x \u003cint\u003e (UnsupportedCommandException on Android)","step":"reset app \"default\"","duration":2116},{"feature":"known_error.feature","scenario":"long press \"\u003cstring\u003e\" (UnsupportedCommandException on Android)","step":"reset app \"default\"","duration":2039},{"feature":"known_error.feature","scenario":"clear text from the \u003cordinal\u003e \"\u003cstring\u003e\" with exact phrase (has only 1 matching targets, but index 2 was requested)","step":"reset app \"default\"","duration":1828},{"feature":"known_error.feature","scenario":"clear text from \"\u003cstring\u003e\" with exact phrase (has only 1 matching targets, but index 2 was requested)","step":"reset app \"default\"","duration":1826},{"feature":"known_error.feature","scenario":"clear text from the \u003cordinal\u003e \"\u003cstring\u003e\" with exact phrase (has only 1 matching targets, but index 2 was requested)","step":"hide keyboard","duration":1772}];
+        const tableBody = document.getElementById('slowestStepsTable');
+        slowestSteps.forEach(step => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${step.feature}</td>
+                <td>${step.scenario}</td>
+                <td>${step.step}</td>
+                <td>${step.duration}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // Platform Comparison Chart
+        const platformLabels = ["UnknownApp"];
+        const platformData = [2674.212525667351];
+        new Chart(document.getElementById('platformComparisonChart'), {
+            type: 'bar',
+            data: {
+                labels: platformLabels,
+                datasets: [{
+                    label: 'Avg Step Duration (ms)',
+                    data: platformData,
+                    backgroundColor: 'rgba(54, 162, 235, 0.5)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        const scenarioTimeline = [{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261201_010609/src/test/java/com/nimble/feature/known_error.feature","scenario":"tap near \"\u003cstring\u003e\" with offset x \u003cint\u003e (UnsupportedCommandException on Android)","start":"2026-12-01T09:06:42.732357Z","end":"2026-12-01T09:06:48.416656Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261201_010609/src/test/java/com/nimble/feature/known_error.feature","scenario":"long press \"\u003cstring\u003e\" (UnsupportedCommandException on Android)","start":"2026-12-01T09:06:49.041087Z","end":"2026-12-01T09:06:54.309493Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261201_010609/src/test/java/com/nimble/feature/known_error.feature","scenario":"clear text from \"\u003cstring\u003e\" with exact phrase (has only 1 matching targets, but index 2 was requested)","start":"2026-12-01T09:06:54.761864Z","end":"2026-12-01T09:07:09.834228Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261201_010609/src/test/java/com/nimble/feature/known_error.feature","scenario":"clear text from the \u003cordinal\u003e \"\u003cstring\u003e\" with exact phrase (has only 1 matching targets, but index 2 was requested)","start":"2026-12-01T09:07:10.366324Z","end":"2026-12-01T09:08:24.558866Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261201_010609/src/test/java/com/nimble/feature/known_error.feature","scenario":"clear text from the \u003cordinal\u003e \"\u003cstring\u003e\" (the step passes but the field is not cleared, or it fails with index 2 was requested)","start":"2026-12-01T09:08:25.141272Z","end":"2026-12-01T09:09:39.124862Z"},{"feature":"file:///Users/apple/Library/Application%20Support/Studio/test_suite_repositories/Studio_regression-1794675368813/test-suite-1796015283841/execution_20261201_010609/src/test/java/com/nimble/feature/known_error.feature","scenario":"press BACKSPACE (the character is not deleted after hide keyboard and type)","start":"2026-12-01T09:09:39.135064Z","end":"2026-12-01T09:09:54.042481Z"}];
+
+        // Convert ISO strings to Date objects and calculate durations
+        const labels = scenarioTimeline.map(s => s.scenario);
+        const starts = scenarioTimeline.map(s => new Date(s.start).getTime());
+        const ends = scenarioTimeline.map(s => new Date(s.end).getTime());
+        const durations = ends.map((end, i) => end - starts[i]);
+
+        const data = {
+            labels: labels,
+            datasets: [{
+                label: 'Execution Time (ms)',
+                data: labels.map((_, i) => [starts[i], ends[i]]),
+                backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                borderColor: 'rgba(75, 192, 192, 1)',
+                borderWidth: 1
+            }]
+        };
+
+        new Chart(document.getElementById('timelineChart'), {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Scenario Execution',
+                    data: durations,
+                    backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1,
+                    // For horizontal bar
+                    indexAxis: 'y'
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Duration (ms)' }
+                    }
+                }
+            }
+        });
+
+        const flaggedSteps = [{"avg_duration":2623.0,"count":13,"step":"[App Launch]"},{"avg_duration":652.1111111111111,"count":9,"step":"capture screenshot"},{"avg_duration":14731.0,"count":10,"step":"check that screen contains \"Dark theme\""},{"avg_duration":14337.09677419355,"count":31,"step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":3262.75,"count":4,"step":"check that screen contains \"dark\""},{"avg_duration":37836.0,"count":5,"step":"check that screen does not contain \"dark\""},{"avg_duration":4478.75,"count":4,"step":"clear text from the 1st \"dark\""},{"avg_duration":3936.733333333333,"count":45,"step":"click \"Display\""},{"avg_duration":1479.92,"count":25,"step":"click \"Search settings\""},{"avg_duration":6619.428571428572,"count":14,"step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":38850.875,"count":8,"step":"click \"{itemName}\" with exact phrase"},{"avg_duration":1169.5714285714287,"count":7,"step":"click on the element to the above of \"Connected devices\""},{"avg_duration":1421.142857142857,"count":7,"step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":2846.625,"count":8,"step":"enter \"dark\""},{"avg_duration":627.0,"count":4,"step":"go back"},{"avg_duration":1088.8333333333333,"count":6,"step":"go to next element"},{"avg_duration":2040.1363636363637,"count":22,"step":"hide keyboard"},{"avg_duration":2591.1,"count":10,"step":"relaunch the app"},{"avg_duration":2301.84126984127,"count":126,"step":"reset app \"default\""},{"avg_duration":11657.9,"count":10,"step":"scroll down until screen contains \"System\""},{"avg_duration":2439.0,"count":7,"step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":1537.5714285714287,"count":7,"step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":1682.4285714285713,"count":7,"step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":1153.375,"count":8,"step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1148.375,"count":8,"step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":697.875,"count":8,"step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":759.875,"count":8,"step":"select index 2 from list \"Screen timeout\""},{"avg_duration":1299.7142857142858,"count":7,"step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1472.7142857142858,"count":7,"step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1542.0,"count":7,"step":"slide the \"Media volume\" slider"},{"avg_duration":2535.6666666666665,"count":3,"step":"tap near \"Display\" with offset x 200"},{"avg_duration":3398.25,"count":4,"step":"type \"bright\""}];
+        const stepTrends = [{"avg_duration":6995.0,"build":"20261129_213027292","step":"[App Launch]"},{"avg_duration":2905.0,"build":"20261129_215507383","step":"[App Launch]"},{"avg_duration":2215.0,"build":"20261129_224331213","step":"[App Launch]"},{"avg_duration":2092.0,"build":"20261130_201929429","step":"[App Launch]"},{"avg_duration":2026.0,"build":"20261130_213158175","step":"[App Launch]"},{"avg_duration":3565.0,"build":"20261130_225203321","step":"[App Launch]"},{"avg_duration":2076.0,"build":"20261130_225904477","step":"[App Launch]"},{"avg_duration":1886.0,"build":"20261130_232346262","step":"[App Launch]"},{"avg_duration":2299.0,"build":"20261130_233838651","step":"[App Launch]"},{"avg_duration":2057.0,"build":"20261201_003909691","step":"[App Launch]"},{"avg_duration":1861.0,"build":"20261201_004416213","step":"[App Launch]"},{"avg_duration":2006.0,"build":"20261201_005323536","step":"[App Launch]"},{"avg_duration":2116.0,"build":"20261201_010614355","step":"[App Launch]"},{"avg_duration":790.5,"build":"20261129_224331213","step":"capture screenshot"},{"avg_duration":740.0,"build":"20261130_201929429","step":"capture screenshot"},{"avg_duration":593.5,"build":"20261130_213158175","step":"capture screenshot"},{"avg_duration":530.5,"build":"20261130_225904477","step":"capture screenshot"},{"avg_duration":507.0,"build":"20261130_233838651","step":"capture screenshot"},{"avg_duration":793.0,"build":"20261201_003909691","step":"capture screenshot"},{"avg_duration":60360.0,"build":"20261129_215507383","step":"check that screen contains \"Brightness level\""},{"avg_duration":640.0,"build":"20261130_233838651","step":"check that screen contains \"Connected devices\""},{"avg_duration":25363.666666666668,"build":"20261129_213027292","step":"check that screen contains \"Dark theme\""},{"avg_duration":22554.333333333332,"build":"20261129_215507383","step":"check that screen contains \"Dark theme\""},{"avg_duration":717.0,"build":"20261129_224331213","step":"check that screen contains \"Dark theme\""},{"avg_duration":1266.0,"build":"20261130_201929429","step":"check that screen contains \"Dark theme\""},{"avg_duration":515.0,"build":"20261130_213158175","step":"check that screen contains \"Dark theme\""},{"avg_duration":1058.0,"build":"20261130_225203321","step":"check that screen contains \"Dark theme\""},{"avg_duration":12406.0,"build":"20261129_213027292","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":4709.6,"build":"20261129_215507383","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":5988.0,"build":"20261129_224331213","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":27581.0,"build":"20261130_201929429","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":27775.333333333332,"build":"20261130_213158175","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":22322.25,"build":"20261130_225203321","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":11635.5,"build":"20261130_225904477","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":11400.5,"build":"20261130_232346262","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":11357.0,"build":"20261130_233838651","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":11591.0,"build":"20261201_003909691","step":"check that screen contains \"Network \u0026 internet\""},{"avg_duration":588.0,"build":"20261130_201929429","step":"check that screen contains \"Notification history\""},{"avg_duration":611.0,"build":"20261129_215507383","step":"check that screen contains \"Screen timeout\""},{"avg_duration":731.0,"build":"20261130_225904477","step":"check that screen contains \"Screen timeout\""},{"avg_duration":30477.5,"build":"20261129_224331213","step":"check that screen contains \"Sound \u0026 vibration\""},{"avg_duration":2983.0,"build":"20261129_224331213","step":"check that screen contains \"dark\""},{"avg_duration":3510.0,"build":"20261130_201929429","step":"check that screen contains \"dark\""},{"avg_duration":3048.0,"build":"20261130_213158175","step":"check that screen contains \"dark\""},{"avg_duration":60041.0,"build":"20261130_232346262","step":"check that screen contains \"darkbrighs\" and continue"},{"avg_duration":32492.5,"build":"20261201_004416213","step":"check that screen does not contain \"dark\""},{"avg_duration":32005.5,"build":"20261201_005323536","step":"check that screen does not contain \"dark\""},{"avg_duration":60184.0,"build":"20261201_010614355","step":"check that screen does not contain \"dark\""},{"avg_duration":635.0,"build":"20261130_232346262","step":"check that screen does not contain \"darkbright\" and continue"},{"avg_duration":60068.0,"build":"20261201_004416213","step":"check that screen does not contain \"zqxk\""},{"avg_duration":2200.0,"build":"20261130_201929429","step":"clear text from the 1st \"dark\""},{"avg_duration":3601.0,"build":"20261130_213158175","step":"clear text from the 1st \"dark\""},{"avg_duration":7150.0,"build":"20261201_004416213","step":"clear text from the 1st \"dark\""},{"avg_duration":4964.0,"build":"20261201_005323536","step":"clear text from the 1st \"dark\""},{"avg_duration":606.0,"build":"20261130_213158175","step":"clear text from the 1st \"dark\" with exact phrase"},{"avg_duration":60007.0,"build":"20261201_010614355","step":"clear text from the 1st \"dark\" with exact phrase"},{"avg_duration":60054.0,"build":"20261129_213027292","step":"click \"Battery\" with exact phrase"},{"avg_duration":60053.0,"build":"20261129_215507383","step":"click \"Battery\" with exact phrase"},{"avg_duration":7337.5,"build":"20261129_213027292","step":"click \"Display\""},{"avg_duration":1920.3333333333333,"build":"20261129_215507383","step":"click \"Display\""},{"avg_duration":12839.2,"build":"20261129_224331213","step":"click \"Display\""},{"avg_duration":830.6,"build":"20261130_201929429","step":"click \"Display\""},{"avg_duration":813.2,"build":"20261130_213158175","step":"click \"Display\""},{"avg_duration":30968.0,"build":"20261130_225203321","step":"click \"Display\""},{"avg_duration":817.4,"build":"20261130_225904477","step":"click \"Display\""},{"avg_duration":816.8,"build":"20261130_232346262","step":"click \"Display\""},{"avg_duration":820.4,"build":"20261130_233838651","step":"click \"Display\""},{"avg_duration":866.4,"build":"20261201_003909691","step":"click \"Display\""},{"avg_duration":2739.0,"build":"20261129_213027292","step":"click \"Search settings\""},{"avg_duration":7547.0,"build":"20261129_215507383","step":"click \"Search settings\""},{"avg_duration":1432.0,"build":"20261129_224331213","step":"click \"Search settings\""},{"avg_duration":1140.5,"build":"20261130_201929429","step":"click \"Search settings\""},{"avg_duration":1269.0,"build":"20261130_213158175","step":"click \"Search settings\""},{"avg_duration":785.0,"build":"20261130_225904477","step":"click \"Search settings\""},{"avg_duration":789.0,"build":"20261130_232346262","step":"click \"Search settings\""},{"avg_duration":778.0,"build":"20261130_233838651","step":"click \"Search settings\""},{"avg_duration":792.0,"build":"20261201_003909691","step":"click \"Search settings\""},{"avg_duration":1421.4,"build":"20261201_004416213","step":"click \"Search settings\""},{"avg_duration":1063.4,"build":"20261201_005323536","step":"click \"Search settings\""},{"avg_duration":1223.25,"build":"20261201_010614355","step":"click \"Search settings\""},{"avg_duration":6828.0,"build":"20261129_224331213","step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":6629.0,"build":"20261130_201929429","step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":6649.0,"build":"20261130_213158175","step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":6500.5,"build":"20261130_225904477","step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":6673.5,"build":"20261130_232346262","step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":6564.0,"build":"20261130_233838651","step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":6492.0,"build":"20261201_003909691","step":"click \"Sound \u0026 vibration\" with exact phrase"},{"avg_duration":60254.0,"build":"20261129_215507383","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":43947.0,"build":"20261129_224331213","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":34739.0,"build":"20261130_201929429","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":34243.0,"build":"20261130_213158175","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":34413.0,"build":"20261130_225904477","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":34209.0,"build":"20261130_232346262","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":34781.0,"build":"20261130_233838651","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":34221.0,"build":"20261201_003909691","step":"click \"{itemName}\" with exact phrase"},{"avg_duration":1451.0,"build":"20261129_224331213","step":"click on the element to the above of \"Connected devices\""},{"avg_duration":1398.0,"build":"20261130_201929429","step":"click on the element to the above of \"Connected devices\""},{"avg_duration":1133.0,"build":"20261130_213158175","step":"click on the element to the above of \"Connected devices\""},{"avg_duration":1107.0,"build":"20261130_225904477","step":"click on the element to the above of \"Connected devices\""},{"avg_duration":1034.0,"build":"20261130_232346262","step":"click on the element to the above of \"Connected devices\""},{"avg_duration":990.0,"build":"20261130_233838651","step":"click on the element to the above of \"Connected devices\""},{"avg_duration":1074.0,"build":"20261201_003909691","step":"click on the element to the above of \"Connected devices\""},{"avg_duration":1513.0,"build":"20261129_224331213","step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":1389.0,"build":"20261130_201929429","step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":1771.0,"build":"20261130_213158175","step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":1385.0,"build":"20261130_225904477","step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":1290.0,"build":"20261130_232346262","step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":1417.0,"build":"20261130_233838651","step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":1183.0,"build":"20261201_003909691","step":"click on the element to the below of \"Network \u0026 internet\""},{"avg_duration":11332.0,"build":"20261129_213027292","step":"enter \"dark\""},{"avg_duration":4585.0,"build":"20261129_215507383","step":"enter \"dark\""},{"avg_duration":911.5,"build":"20261130_201929429","step":"enter \"dark\""},{"avg_duration":1091.0,"build":"20261201_003909691","step":"enter \"dark\""},{"avg_duration":712.0,"build":"20261201_004416213","step":"enter \"dark\""},{"avg_duration":2518.0,"build":"20261201_005323536","step":"enter \"dark\""},{"avg_duration":1460.0,"build":"20261201_004416213","step":"enter \"zqxk\""},{"avg_duration":667.5,"build":"20261130_201929429","step":"go back"},{"avg_duration":552.0,"build":"20261130_233838651","step":"go back"},{"avg_duration":621.0,"build":"20261201_003909691","step":"go back"},{"avg_duration":1128.0,"build":"20261129_215507383","step":"go to next element"},{"avg_duration":923.0,"build":"20261130_201929429","step":"go to next element"},{"avg_duration":729.0,"build":"20261130_213158175","step":"go to next element"},{"avg_duration":884.0,"build":"20261130_225904477","step":"go to next element"},{"avg_duration":522.0,"build":"20261130_233838651","step":"go to next element"},{"avg_duration":2347.0,"build":"20261201_003909691","step":"go to next element"},{"avg_duration":1244.0,"build":"20261129_224331213","step":"hide keyboard"},{"avg_duration":1757.5,"build":"20261130_201929429","step":"hide keyboard"},{"avg_duration":1238.5,"build":"20261130_213158175","step":"hide keyboard"},{"avg_duration":2366.0,"build":"20261130_225904477","step":"hide keyboard"},{"avg_duration":1888.0,"build":"20261130_232346262","step":"hide keyboard"},{"avg_duration":1343.0,"build":"20261130_233838651","step":"hide keyboard"},{"avg_duration":3298.0,"build":"20261201_003909691","step":"hide keyboard"},{"avg_duration":2454.75,"build":"20261201_004416213","step":"hide keyboard"},{"avg_duration":2413.2,"build":"20261201_005323536","step":"hide keyboard"},{"avg_duration":1716.75,"build":"20261201_010614355","step":"hide keyboard"},{"avg_duration":1186.0,"build":"20261129_213027292","step":"long press \"Display\""},{"avg_duration":545.0,"build":"20261201_005323536","step":"long press \"Display\""},{"avg_duration":5667.0,"build":"20261129_213027292","step":"relaunch the app"},{"avg_duration":4260.0,"build":"20261129_215507383","step":"relaunch the app"},{"avg_duration":1858.0,"build":"20261129_224331213","step":"relaunch the app"},{"avg_duration":1714.0,"build":"20261130_201929429","step":"relaunch the app"},{"avg_duration":1696.0,"build":"20261130_213158175","step":"relaunch the app"},{"avg_duration":4259.0,"build":"20261130_225203321","step":"relaunch the app"},{"avg_duration":1693.0,"build":"20261130_225904477","step":"relaunch the app"},{"avg_duration":1553.0,"build":"20261130_232346262","step":"relaunch the app"},{"avg_duration":1635.0,"build":"20261130_233838651","step":"relaunch the app"},{"avg_duration":1576.0,"build":"20261201_003909691","step":"relaunch the app"},{"avg_duration":5880.888888888889,"build":"20261129_213027292","step":"reset app \"default\""},{"avg_duration":2352.230769230769,"build":"20261129_215507383","step":"reset app \"default\""},{"avg_duration":1933.7272727272727,"build":"20261129_224331213","step":"reset app \"default\""},{"avg_duration":1969.5833333333333,"build":"20261130_201929429","step":"reset app \"default\""},{"avg_duration":1836.0833333333333,"build":"20261130_213158175","step":"reset app \"default\""},{"avg_duration":4067.0,"build":"20261130_225203321","step":"reset app \"default\""},{"avg_duration":1778.6363636363637,"build":"20261130_225904477","step":"reset app \"default\""},{"avg_duration":1703.090909090909,"build":"20261130_232346262","step":"reset app \"default\""},{"avg_duration":1794.7272727272727,"build":"20261130_233838651","step":"reset app \"default\""},{"avg_duration":1749.6363636363637,"build":"20261201_003909691","step":"reset app \"default\""},{"avg_duration":1989.0,"build":"20261201_004416213","step":"reset app \"default\""},{"avg_duration":2516.4285714285716,"build":"20261201_005323536","step":"reset app \"default\""},{"avg_duration":1737.6666666666667,"build":"20261201_010614355","step":"reset app \"default\""},{"avg_duration":567.0,"build":"20261129_213027292","step":"restore the app to the foreground"},{"avg_duration":608.0,"build":"20261129_215507383","step":"restore the app to the foreground"},{"avg_duration":70483.0,"build":"20261129_213027292","step":"scroll down until screen contains \"System\""},{"avg_duration":24317.0,"build":"20261129_215507383","step":"scroll down until screen contains \"System\""},{"avg_duration":2490.0,"build":"20261129_224331213","step":"scroll down until screen contains \"System\""},{"avg_duration":3076.0,"build":"20261130_201929429","step":"scroll down until screen contains \"System\""},{"avg_duration":2406.0,"build":"20261130_213158175","step":"scroll down until screen contains \"System\""},{"avg_duration":4091.0,"build":"20261130_225203321","step":"scroll down until screen contains \"System\""},{"avg_duration":2397.0,"build":"20261130_225904477","step":"scroll down until screen contains \"System\""},{"avg_duration":2432.0,"build":"20261130_232346262","step":"scroll down until screen contains \"System\""},{"avg_duration":2446.0,"build":"20261130_233838651","step":"scroll down until screen contains \"System\""},{"avg_duration":2441.0,"build":"20261201_003909691","step":"scroll down until screen contains \"System\""},{"avg_duration":2388.0,"build":"20261129_224331213","step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":2341.0,"build":"20261130_201929429","step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":2365.0,"build":"20261130_213158175","step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":2392.0,"build":"20261130_225904477","step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":2913.0,"build":"20261130_232346262","step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":2315.0,"build":"20261130_233838651","step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":2359.0,"build":"20261201_003909691","step":"scroll down until screen contains \"System\" with exact phrase"},{"avg_duration":1469.0,"build":"20261129_224331213","step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":1359.0,"build":"20261130_201929429","step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":2434.0,"build":"20261130_213158175","step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":1369.0,"build":"20261130_225904477","step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":1422.0,"build":"20261130_232346262","step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":1367.0,"build":"20261130_233838651","step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":1343.0,"build":"20261201_003909691","step":"scroll up until screen contains \"Network \u0026 internet\""},{"avg_duration":1487.0,"build":"20261129_224331213","step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":2391.0,"build":"20261130_201929429","step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":1361.0,"build":"20261130_213158175","step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":2379.0,"build":"20261130_225904477","step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":1451.0,"build":"20261130_232346262","step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":1361.0,"build":"20261130_233838651","step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":1347.0,"build":"20261201_003909691","step":"scroll up until screen contains \"Network \u0026 internet\" with exact phrase"},{"avg_duration":1231.0,"build":"20261129_215507383","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1257.0,"build":"20261129_224331213","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1042.0,"build":"20261130_201929429","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1200.0,"build":"20261130_213158175","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1372.0,"build":"20261130_225904477","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":975.0,"build":"20261130_232346262","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":995.0,"build":"20261130_233838651","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1155.0,"build":"20261201_003909691","step":"select \"1 minute\" from list \"Screen timeout\""},{"avg_duration":1541.0,"build":"20261129_215507383","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":1185.0,"build":"20261129_224331213","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":1162.0,"build":"20261130_201929429","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":1152.0,"build":"20261130_213158175","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":1015.0,"build":"20261130_225904477","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":962.0,"build":"20261130_232346262","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":1002.0,"build":"20261130_233838651","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":1168.0,"build":"20261201_003909691","step":"select \"2 minutes\" from list \"Screen timeout\" with exact phrase"},{"avg_duration":699.0,"build":"20261129_215507383","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":758.0,"build":"20261129_224331213","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":683.0,"build":"20261130_201929429","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":699.0,"build":"20261130_213158175","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":717.0,"build":"20261130_225904477","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":706.0,"build":"20261130_232346262","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":655.0,"build":"20261130_233838651","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":666.0,"build":"20261201_003909691","step":"select index 1 from list \"Screen timeout\" with exact phrase"},{"avg_duration":743.0,"build":"20261129_215507383","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":732.0,"build":"20261129_224331213","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":695.0,"build":"20261130_201929429","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":705.0,"build":"20261130_213158175","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":714.0,"build":"20261130_225904477","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":669.0,"build":"20261130_232346262","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":706.0,"build":"20261130_233838651","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":1115.0,"build":"20261201_003909691","step":"select index 2 from list \"Screen timeout\""},{"avg_duration":1299.0,"build":"20261129_224331213","step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1275.0,"build":"20261130_201929429","step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1347.0,"build":"20261130_213158175","step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1315.0,"build":"20261130_225904477","step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1330.0,"build":"20261130_232346262","step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1270.0,"build":"20261130_233838651","step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1262.0,"build":"20261201_003909691","step":"slide the \"Media volume\" by 25 points to the left"},{"avg_duration":1873.0,"build":"20261129_224331213","step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1587.0,"build":"20261130_201929429","step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1469.0,"build":"20261130_213158175","step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1323.0,"build":"20261130_225904477","step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1369.0,"build":"20261130_232346262","step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1370.0,"build":"20261130_233838651","step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1318.0,"build":"20261201_003909691","step":"slide the \"Media volume\" by 50 points to the right"},{"avg_duration":1496.0,"build":"20261129_224331213","step":"slide the \"Media volume\" slider"},{"avg_duration":1593.0,"build":"20261130_201929429","step":"slide the \"Media volume\" slider"},{"avg_duration":1613.0,"build":"20261130_213158175","step":"slide the \"Media volume\" slider"},{"avg_duration":1548.0,"build":"20261130_225904477","step":"slide the \"Media volume\" slider"},{"avg_duration":1536.0,"build":"20261130_232346262","step":"slide the \"Media volume\" slider"},{"avg_duration":1527.0,"build":"20261130_233838651","step":"slide the \"Media volume\" slider"},{"avg_duration":1481.0,"build":"20261201_003909691","step":"slide the \"Media volume\" slider"},{"avg_duration":4689.0,"build":"20261129_213027292","step":"tap near \"Display\" with offset x 200"},{"avg_duration":2351.0,"build":"20261129_215507383","step":"tap near \"Display\" with offset x 200"},{"avg_duration":567.0,"build":"20261201_005323536","step":"tap near \"Display\" with offset x 200"},{"avg_duration":2661.0,"build":"20261130_213158175","step":"type \"bright\""},{"avg_duration":2949.0,"build":"20261130_232346262","step":"type \"bright\""},{"avg_duration":2858.0,"build":"20261130_233838651","step":"type \"bright\""},{"avg_duration":5125.0,"build":"20261201_003909691","step":"type \"bright\""},{"avg_duration":1393.0,"build":"20261201_005323536","step":"type \"w\""},{"avg_duration":1506.0,"build":"20261201_010614355","step":"type \"w\""}];
+
+        // Populate Flagged Steps Table
+        const flaggedTable = document.getElementById('flaggedStepsTable');
+        flaggedSteps.forEach(step => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${step.step}</td>
+                <td>${step.count}</td>
+                <td>${step.avg_duration.toFixed(2)}</td>
+            `;
+            flaggedTable.appendChild(row);
+        });
+
+        // Prepare data for Step Trends Chart
+        const builds = [...new Set(stepTrends.map(t => t.build))];
+        const steps = [...new Set(stepTrends.map(t => t.step))];
+        const datasets = steps.map(step => {
+            return {
+                label: step,
+                data: builds.map(build => {
+                    const found = stepTrends.find(t => t.build === build && t.step === step);
+                    return found ? found.avg_duration : null;
+                }),
+                fill: false,
+                borderColor: '#' + Math.floor(Math.random()*16777215).toString(16),
+                tension: 0.1
+            };
+        });
+
+        new Chart(document.getElementById('stepTrendsChart'), {
+            type: 'line',
+            data: {
+                labels: builds,
+                datasets: datasets
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'Step Duration Trends for Slow Steps (Current Run)'
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Avg Duration (ms)' }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
